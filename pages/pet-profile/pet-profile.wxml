@@ -1,0 +1,41 @@
+<!-- pet-profile.wxml -->
+<view class="profile-container">
+  <view class="avatar-section">
+    <view class="avatar-wrapper" bindtap="onChooseAvatar">
+      <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">
+        <text>点击上传照片</text>
+      </view>
+    </view>
+    <text class="avatar-upload-btn">点击更换宠物头像</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">宠物名字</text>
+      <input class="form-input" placeholder="例如：豆豆、奶茶" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">宠物类型</text>
+      <view class="species-picker">
+        <view class="species-option {{species === 'cat' ? 'active' : ''}}" bindtap="onSpeciesChange" data-species="cat">🐱 猫咪</view>
+        <view class="species-option {{species === 'dog' ? 'active' : ''}}" bindtap="onSpeciesChange" data-species="dog">🐶 狗狗</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">品种</text>
+      <input class="form-input" placeholder="例如：英短、柯基" value="{{breed}}" bindinput="onBreedInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">生日</text>
+      <picker mode="date" value="{{birthday}}" bindchange="onBirthdayChange">
+        <view class="form-input">{{birthday || '选择日期'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="onSave">保存档案</button>
+</view>

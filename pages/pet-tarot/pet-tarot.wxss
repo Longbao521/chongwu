@@ -1,0 +1,113 @@
+/* pet-tarot.wxss */
+.tarot-container {
+  padding: 40rpx 30rpx;
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 60rpx;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.header-desc {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+  margin: 60rpx 0;
+  padding: 0 20rpx;
+}
+
+.tarot-card {
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 36rpx;
+  transition: transform 0.3s;
+}
+
+.tarot-card.flipped {
+  background: linear-gradient(135deg, #ff9500, #ff6b00);
+  transform: rotateY(180deg);
+}
+
+.card-emoji {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.card-name {
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.cast-btn {
+  width: 80%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.result-section {
+  margin-top: 40rpx;
+}
+
+.result-card-image {
+  width: 500rpx;
+  height: 700rpx;
+  border-radius: 24rpx;
+  margin: 0 auto 40rpx;
+}
+
+.result-interpretation {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  text-align: left;
+}
+
+.interpretation-title {
+  font-size: 32rpx;
+  color: #ff9500;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.interpretation-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+.retry-btn {
+  width: 80%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: #fff;
+  border: 2rpx solid #ff9500;
+  color: #ff9500;
+  border-radius: 48rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-top: 40rpx;
+}

@@ -1,0 +1,45 @@
+<!-- pet-tarot.wxml -->
+<view class="tarot-container">
+  <!-- 占卜页面 -->
+  <view wx:if="{{step === 'cast'}}">
+    <view class="header">
+      <text class="header-title">🔮 宠物塔罗</text>
+      <text class="header-desc">为你的毛孩子抽一张命运卡</text>
+    </view>
+
+    <view class="cards-grid">
+      <view
+        wx:for="{{tarotCards}}"
+        wx:key="index"
+        class="tarot-card {{item.flipped ? 'flipped' : ''}}"
+        bindtap="onSelectCard"
+        data-index="{{index}}"
+      >
+        <text wx:if="{{!item.flipped}}" class="card-emoji">🌟</text>
+        <text wx:if="{{!item.flipped}}" class="card-name">点击抽卡</text>
+        <text wx:if="{{item.flipped}}" class="card-emoji">{{item.emoji}}</text>
+        <text wx:if="{{item.flipped}}" class="card-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <button class="cast-btn" bindtap="onCastTarot">开始占卜</button>
+  </view>
+
+  <!-- 结果页面 -->
+  <view wx:elif="{{step === 'result'}}">
+    <view class="header">
+      <text class="header-title">✨ 塔罗解读</text>
+      <text class="header-desc">{{selectedCard.name}}</text>
+    </view>
+
+    <view class="result-section">
+      <image wx:if="{{resultImage}}" class="result-card-image" src="{{resultImage}}" mode="aspectFill"></image>
+      <view class="result-interpretation">
+        <text class="interpretation-title">💫 命运解读</text>
+        <text class="interpretation-text">{{interpretation}}</text>
+      </view>
+    </view>
+
+    <button class="retry-btn" bindtap="onRetry">再抽一次</button>
+  </view>
+</view>

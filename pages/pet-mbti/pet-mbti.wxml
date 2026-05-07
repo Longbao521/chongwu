@@ -1,0 +1,55 @@
+<!-- pet-mbti.wxml -->
+<view class="mbti-container">
+  <!-- 开始页面 -->
+  <view wx:if="{{step === 'start'}}">
+    <view class="header">
+      <text class="header-title">🐾 宠物MBTI</text>
+      <text class="header-desc">探索你家毛孩子的性格密码</text>
+    </view>
+    <button class="start-btn" bindtap="onStartTest">开始测试</button>
+  </view>
+
+  <!-- 测试题目 -->
+  <view wx:elif="{{step === 'testing'}}">
+    <view class="question-section">
+      <text class="question-title">{{currentQuestionIndex + 1}}. {{questions[currentQuestionIndex].title}}</text>
+      <view class="question-options">
+        <view
+          wx:for="{{questions[currentQuestionIndex].options}}"
+          wx:key="value"
+          class="option-item {{answers[currentQuestionIndex] === item.value ? 'selected' : ''}}"
+          bindtap="onSelectOption"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view style="display: flex; justify-content: space-between; padding: 0 20rpx;">
+      <button wx:if="{{currentQuestionIndex > 0}}" size="mini" bindtap="onPrevQuestion">上一题</button>
+      <button wx:if="{{currentQuestionIndex < questions.length - 1}}" type="primary" size="mini" bindtap="onNextQuestion">下一题</button>
+      <button wx:if="{{currentQuestionIndex === questions.length - 1}}" type="warn" size="mini" bindtap="onSubmit">提交测试</button>
+    </view>
+  </view>
+
+  <!-- 结果页面 -->
+  <view wx:elif="{{step === 'result'}}">
+    <view class="result-card">
+      <text class="result-type">{{mbtiResult.type}}</text>
+      <text class="result-label">{{mbtiResult.label}}</text>
+      <view class="result-traits">
+        <text wx:for="{{mbtiResult.traits}}" wx:key="index" class="trait-tag">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="result-tips">
+      <text class="tips-title">💡 互动建议</text>
+      <text class="tips-list">
+        <text wx:for="{{mbtiResult.interaction_tips}}" wx:key="index">{{index + 1}}. {{item}}\n</text>
+      </text>
+    </view>
+
+    <button class="start-btn" bindtap="onReTest">重新测试</button>
+  </view>
+</view>

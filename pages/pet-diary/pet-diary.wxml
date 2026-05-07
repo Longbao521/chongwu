@@ -1,0 +1,24 @@
+<!-- pet-diary.wxml -->
+<view class="diary-container">
+  <view class="header">
+    <text class="header-title">📖 宠物日记</text>
+    <view class="add-btn" bindtap="onAddDiary">+</view>
+  </view>
+
+  <view wx:if="{{diaries.length > 0}}" class="diary-list">
+    <view wx:for="{{diaries}}" wx:key="id" class="diary-item" bindtap="onViewDiary" data-id="{{item.id}}">
+      <text class="diary-date">{{item.date}}</text>
+      <text class="diary-content">{{item.content}}</text>
+      <view wx:if="{{item.ai_summary}}" class="diary-summary">
+        <text class="summary-title">✨ AI 摘要</text>
+        <text class="summary-text">{{item.ai_summary}}</text>
+        <view wx:if="{{item.milestone}}" class="milestone-tag">🏆 {{item.milestone}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">还没有日记记录\n快去记录和宠物的美好时刻吧</text>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<!-- add.wxml -->
+<view class="add-container">
+  <view class="textarea-wrapper">
+    <textarea
+      class="diary-textarea"
+      placeholder="记录今天和宠物的故事..."
+      placeholder-class="placeholder-text"
+      value="{{content}}"
+      bindinput="onContentInput"
+    />
+  </view>
+
+  <view class="photo-section">
+    <text class="photo-title">📷 添加照片（可选）</text>
+    <view class="photo-list">
+      <view wx:for="{{photos}}" wx:key="index" class="photo-item">
+        <image src="{{item}}" mode="aspectFill" />
+      </view>
+      <view wx:if="{{photos.length < 9}}" class="add-photo-btn" bindtap="onAddPhoto">+</view>
+    </view>
+  </view>
+
+  <view wx:if="{{aiSummary}}" class="ai-summary-box">
+    <text class="ai-summary-title">✨ AI 摘要</text>
+    <text class="ai-summary-text">{{aiSummary}}</text>
+    <text wx:if="{{milestone}}" class="milestone-tag">🏆 {{milestone}}</text>
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit">保存日记</button>
+</view>
