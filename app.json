@@ -40,7 +40,6 @@
     "navigationBarTitleText": "宠物智能助手",
     "navigationBarBackgroundColor": "#fff8f0"
   },
-  "style": "v2",
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"
