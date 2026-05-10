@@ -163,10 +163,9 @@ Page({
   },
 
   onTestTap() {
-    wx.showToast({ title: '测试功能开发中', icon: 'none' })
-    // wx.navigateTo({
-    //   url: '/pages/tests/tests'
-    // })
+    wx.navigateTo({
+      url: '/pages/tests/tests'
+    })
   },
 
   onShare() {

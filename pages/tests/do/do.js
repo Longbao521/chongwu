@@ -49,7 +49,7 @@ Page({
 
     // 计算当前进度
     const newIndex = currentIndex + 1
-    const progress = ((newIndex + 1) / questions.length) * 100
+    const progress = (newIndex / questions.length) * 100
     const isLast = newIndex >= questions.length - 1
 
     // 如果是最后一题，跳转到结果页
