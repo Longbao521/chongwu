@@ -1,5 +1,6 @@
 // tarot.js
 const storage = require('../../utils/storage.js')
+const shareCard = require('../../utils/shareCard.js')
 
 // 塔罗牌库（12张预置牌）
 const tarotDeck = [
@@ -172,9 +173,41 @@ Page({
   },
 
   onShare() {
-    wx.showShareMenu({
-      withShareTicket: true,
-      menus: ['shareAppMessage', 'shareTimeline']
+    const { selectedCards, selectedTheme, interpretation } = this.data
+    if (!selectedCards.length || !interpretation) {
+      wx.showToast({ title: '暂无结果可分享', icon: 'none' })
+      return
+    }
+
+    const pet = getApp().getCurrentPet()
+    const reading = {
+      theme: selectedTheme,
+      cards: selectedCards.map((c, i) => ({
+        position: positions[i],
+        card_id: c.id,
+        card_name: c.name,
+        emoji: c.emoji
+      })),
+      ai_interpretation: interpretation
+    }
+
+    wx.showLoading({ title: '生成分享图片...' })
+    shareCard.generateTarotCard(reading, pet, tempFilePath => {
+      wx.hideLoading()
+      if (tempFilePath) {
+        wx.previewImage({
+          urls: [tempFilePath],
+          success: () => {
+            wx.showModal({
+              title: '分享图片',
+              content: '图片已生成，长按保存分享',
+              showCancel: false
+            })
+          }
+        })
+      } else {
+        wx.showToast({ title: '生成失败', icon: 'none' })
+      }
     })
   },
 

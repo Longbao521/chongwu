@@ -23,7 +23,8 @@ Page({
     content: '',
     mood: '',
     moodLabel: '',
-    moodEmojis: MOODS,
+    moodEmojis: MOODS
+  },
 
   onLoad(options) {
     const { id } = options

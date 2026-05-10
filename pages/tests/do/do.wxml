@@ -1,0 +1,37 @@
+<view class="test-do-page">
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress-inner" style="width: {{progress}}%"></view>
+  </view>
+
+  <!-- 问题区域 -->
+  <view class="question-section">
+    <text class="question-number">第{{currentIndex + 1}}题</text>
+    <text class="question-text">{{currentQuestion.question}}</text>
+  </view>
+
+  <!-- 选项区域 -->
+  <view class="options-section">
+    <view
+      wx:for="{{currentQuestion.options}}"
+      wx:key="index"
+      class="option-item {{selectedIndex === index ? 'selected' : ''}}"
+      bindtap="onOptionSelect"
+      data-index="{{index}}"
+    >
+      <text class="option-letter">{{letters[index]}}</text>
+      <text class="option-text">{{item.text}}</text>
+      <view wx:if="{{selectedIndex === index}}" class="option-check">✓</view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-area">
+    <view wx:if="{{selectedIndex !== null}}" class="btn-next" bindtap="onNext">
+      <text>{{isLast ? '查看结果' : '下一题'}}</text>
+    </view>
+    <view wx:else class="btn-next disabled">
+      <text>请选择答案</text>
+    </view>
+  </view>
+</view>

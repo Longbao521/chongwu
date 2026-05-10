@@ -59,7 +59,7 @@ page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24rpx 32rpx;
+  padding: 20rpx 24rpx;
   border-radius: 20rpx;
   background: #f5f5f5;
   position: relative;
@@ -70,6 +70,35 @@ page {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
+.cat-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.action-edit, .action-delete {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.action-edit {
+  color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.action-delete {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.cat-avatar-wrap {
+  position: relative;
+  margin-bottom: 12rpx;
+}
+
 .cat-avatar {
   width: 100rpx;
   height: 100rpx;
@@ -78,7 +107,6 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 12rpx;
   overflow: hidden;
 }
 

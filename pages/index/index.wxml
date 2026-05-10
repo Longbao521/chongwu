@@ -26,7 +26,6 @@
 
   <!-- 功能卡片网格 -->
   <view class="feature-grid">
-    <!-- 塔罗牌卡片 -->
     <view class="feature-card tarot-card" bindtap="onTarotTap">
       <view class="card-icon-wrap">
         <text class="card-icon">🔮</text>
@@ -39,7 +38,6 @@
       <view class="card-decoration tarot-deco"></view>
     </view>
 
-    <!-- 日记卡片 -->
     <view class="feature-card diary-card" bindtap="onDiaryTap">
       <view class="card-icon-wrap">
         <text class="card-icon">📖</text>
@@ -52,7 +50,6 @@
       <view class="card-decoration diary-deco"></view>
     </view>
 
-    <!-- 测试卡片 -->
     <view class="feature-card test-card" bindtap="onTestTap">
       <view class="card-icon-wrap">
         <text class="card-icon">🧪</text>
@@ -65,7 +62,6 @@
       <view class="card-decoration test-deco"></view>
     </view>
 
-    <!-- 档案卡片 -->
     <view class="feature-card profile-card" bindtap="onPetCardTap">
       <view class="card-icon-wrap">
         <text class="card-icon">🐱</text>
@@ -85,3 +81,11 @@
     <text class="tip-text">点击运势卡片刷新按钮获取新运势</text>
   </view>
 </scroll-view>
+
+<!-- 隐藏的Canvas用于生成分享卡片 -->
+<canvas canvas-id="shareCanvas" style="width:375px;height:600px;position:absolute;left:-9999px;top:-9999px;"></canvas>
+
+<!-- 悬浮问答助手按钮 -->
+<view class="floating-chat" bindtap="onChatTap">
+  <text class="chat-icon">💬</text>
+</view>

@@ -1,0 +1,89 @@
+<view class="settings-page">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="page-title">设置</text>
+  </view>
+
+  <!-- 设置列表 -->
+  <view class="section">
+    <text class="section-title">推送设置</text>
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">每日运势推送</text>
+        <text class="setting-desc">每天08:00推送今日运势</text>
+      </view>
+      <switch checked="{{pushEnabled}}" bindchange="onPushChange" color="#667eea" />
+    </view>
+    <view class="setting-item" wx:if="{{pushEnabled}}">
+      <view class="setting-info">
+        <text class="setting-label">推送时间</text>
+        <text class="setting-desc">选择每天推送运势的时间</text>
+      </view>
+      <picker mode="time" value="{{pushTime}}" bindchange="onPushTimeChange">
+        <view class="picker-value">{{pushTime}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">主题设置</text>
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">深色模式</text>
+        <text class="setting-desc">开启深色主题</text>
+      </view>
+      <switch checked="{{darkMode}}" bindchange="onDarkModeChange" color="#667eea" />
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">账号管理</text>
+    <view class="setting-item" bindtap="onAccountTap">
+      <view class="setting-info">
+        <text class="setting-label">账号信息</text>
+        <text class="setting-desc">查看微信授权信息</text>
+      </view>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">关于</text>
+    <view class="setting-item" bindtap="onAboutTap">
+      <view class="setting-info">
+        <text class="setting-label">关于我们</text>
+        <text class="setting-desc">了解宠物智能助手</text>
+      </view>
+      <text class="setting-arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="onProtocolTap">
+      <view class="setting-info">
+        <text class="setting-label">用户协议</text>
+        <text class="setting-desc">使用前请阅读</text>
+      </view>
+      <text class="setting-arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="onPrivacyTap">
+      <view class="setting-info">
+        <text class="setting-label">隐私政策</text>
+        <text class="setting-desc">数据收集与使用说明</text>
+      </view>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">数据管理</text>
+    <view class="setting-item danger" bindtap="onClearCache">
+      <view class="setting-info">
+        <text class="setting-label">清除缓存</text>
+        <text class="setting-desc">清除本地存储的临时数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>宠物智能助手 v1.0.0</text>
+  </view>
+</view>

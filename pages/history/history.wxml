@@ -1,0 +1,85 @@
+<view class="history-page">
+  <view class="header">
+    <text class="page-title">历史记录</text>
+  </view>
+
+  <view class="tab-bar">
+    <view wx:for="{{tabs}}" wx:key="id" class="tab-item {{currentTab === item.id ? 'active' : ''}}" bindtap="onTabChange" data-tab="{{item.id}}">
+      <text class="tab-icon">{{item.icon}}</text>
+      <text class="tab-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{currentTab === 'tarot'}}" class="record-list">
+    <block wx:if="{{tarotRecords.length > 0}}">
+      <view wx:for="{{tarotRecords}}" wx:key="id" class="record-card tarot-record" bindtap="onViewTarot" data-id="{{item.id}}">
+        <view class="record-header">
+          <view class="record-cards">
+            <text wx:for="{{item.cards}}" wx:for-item="card" wx:key="card_id" class="card-emoji">{{card.emoji}}</text>
+          </view>
+          <view class="record-meta">
+            <text class="record-date">{{item.dateStr}}</text>
+            <text class="record-theme">{{item.themeName}}</text>
+          </view>
+        </view>
+        <text class="record-preview">{{item.ai_interpretation}}</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-state">
+        <text class="empty-icon">🔮</text>
+        <text class="empty-text">还没有塔罗记录
+去体验三牌阵占卜吧</text>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{currentTab === 'diary'}}" class="record-list">
+    <block wx:if="{{diaryRecords.length > 0}}">
+      <view wx:for="{{diaryRecords}}" wx:key="id" class="record-card diary-record" bindtap="onViewDiary" data-id="{{item.id}}">
+        <view class="record-header">
+          <text class="record-mood">{{item.mood}}</text>
+          <view class="record-meta">
+            <text class="record-date">{{item.dateStr}}</text>
+          </view>
+        </view>
+        <text class="record-preview">{{item.content}}</text>
+        <view wx:if="{{item.ai_summary}}" class="ai-summary">
+          <text class="ai-label">✨ AI摘要：</text>
+          <text class="ai-text">{{item.ai_summary}}</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-state">
+        <text class="empty-icon">📖</text>
+        <text class="empty-text">还没有日记记录
+去写一篇日记吧</text>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{currentTab === 'test'}}" class="record-list">
+    <block wx:if="{{testRecords.length > 0}}">
+      <view wx:for="{{testRecords}}" wx:key="id" class="record-card test-record">
+        <view class="record-header">
+          <view class="record-icon-wrap">
+            <text class="record-icon">🧪</text>
+          </view>
+          <view class="record-meta">
+            <text class="record-date">{{item.dateStr}}</text>
+            <text class="record-title">{{item.result_title}}</text>
+          </view>
+        </view>
+        <text class="record-preview">{{item.result_content}}</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-state">
+        <text class="empty-icon">🧪</text>
+        <text class="empty-text">还没有测试记录
+去体验趣味测试吧</text>
+      </view>
+    </block>
+  </view>
+</view>

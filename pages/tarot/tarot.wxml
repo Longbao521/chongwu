@@ -94,3 +94,6 @@
     </view>
   </view>
 </view>
+
+<!-- 隐藏的Canvas用于生成分享卡片 -->
+<canvas canvas-id="shareCanvas" style="width:375px;height:600px;position:absolute;left:-9999px;top:-9999px;"></canvas>

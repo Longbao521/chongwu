@@ -9,7 +9,11 @@
     "pages/pet-diary/add/add",
     "pages/tarot/tarot",
     "pages/tests/tests",
-    "pages/chat/chat"
+    "pages/tests/do/do",
+    "pages/tests/report/report",
+    "pages/chat/chat",
+    "pages/history/history",
+    "pages/settings/settings"
   ],
   "tabBar": {
     "color": "#999999",

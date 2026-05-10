@@ -16,15 +16,19 @@
           wx:for="{{pets}}"
           wx:key="id"
           class="cat-card {{item.id === currentPetId ? 'active' : ''}}"
-          bindtap="onSwitchCat"
-          data-id="{{item.id}}"
         >
-          <view class="cat-avatar">
-            <text wx:if="{{!item.avatar}}" class="cat-emoji">{{item.species === 'cat' ? '🐱' : '🐶'}}</text>
-            <image wx:else src="{{item.avatar}}" mode="aspectFill" />
+          <view class="cat-actions">
+            <text class="action-edit" catchtap="onEditCat" data-id="{{item.id}}">编辑</text>
+            <text class="action-delete" catchtap="onDeleteCat" data-id="{{item.id}}">删除</text>
+          </view>
+          <view class="cat-avatar-wrap" catchtap="onSwitchCat" data-id="{{item.id}}">
+            <view class="cat-avatar">
+              <text wx:if="{{!item.avatar}}" class="cat-emoji">{{item.species === 'cat' ? '🐱' : '🐶'}}</text>
+              <image wx:else src="{{item.avatar}}" mode="aspectFill" />
+            </view>
+            <view wx:if="{{item.id === currentPetId}}" class="active-dot"></view>
           </view>
           <text class="cat-name">{{item.name}}</text>
-          <view wx:if="{{item.id === currentPetId}}" class="active-dot"></view>
         </view>
       </view>
     </scroll-view>

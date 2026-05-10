@@ -1,4 +1,5 @@
 const storage = require('../../utils/storage.js')
+const shareCard = require('../../utils/shareCard.js')
 
 // Mock运势数据生成
 const MOODS = ['开心', '慵懒', '调皮', '神秘', '高冷', '黏人', '好奇', '傲娇']
@@ -170,11 +171,36 @@ Page({
 
   onShare() {
     const { fortune, petInfo } = this.data
-    if (!fortune || !petInfo) return
+    if (!fortune || !petInfo) {
+      wx.showToast({ title: '暂无运势可分享', icon: 'none' })
+      return
+    }
 
-    wx.showShareMenu({
-      withShareTicket: true,
-      menus: ['shareAppMessage', 'shareTimeline']
+    const pet = getApp().getCurrentPet()
+    wx.showLoading({ title: '生成分享图片...' })
+
+    shareCard.generateFortuneCard(fortune, pet, tempFilePath => {
+      wx.hideLoading()
+      if (tempFilePath) {
+        wx.previewImage({
+          urls: [tempFilePath],
+          success: () => {
+            wx.showModal({
+              title: '分享图片',
+              content: '图片已生成，长按保存分享',
+              showCancel: false
+            })
+          }
+        })
+      } else {
+        wx.showToast({ title: '生成失败', icon: 'none' })
+      }
+    })
+  },
+
+  onChatTap() {
+    wx.navigateTo({
+      url: '/pages/chat/chat'
     })
   }
 })
