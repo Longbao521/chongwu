@@ -1,0 +1,52 @@
+<view class="chat-page">
+  <view class="chat-header">
+    <view class="header-left" bindtap="onClose">
+      <text class="close-icon">‹</text>
+    </view>
+    <view class="header-title">
+      <text class="ai-avatar">🐱</text>
+      <text class="ai-name">猫咪占卜师</text>
+    </view>
+    <view class="header-right">
+      <text class="clear-btn" bindtap="onClear">清空</text>
+    </view>
+  </view>
+
+  <view wx:if="{{messages.length === 0}}" class="welcome-section">
+    <text class="welcome-emoji">🌙</text>
+    <text class="welcome-text">你好呀！我是猫咪占卜师，有什么想问我或猫咪的吗？</text>
+    <view class="quick-questions">
+      <view wx:for="{{quickQuestions}}" wx:key="index" class="quick-btn" bindtap="onQuickQuestion" data-question="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="message-list" scroll-y bindscrolltoupper="onScrollTop" scroll-top="{{scrollTop}}">
+    <view wx:for="{{messages}}" wx:key="id" class="message-item">
+      <view wx:if="{{item.role === 'user'}}" class="message-bubble user">
+        <text class="message-text">{{item.content}}</text>
+      </view>
+      <view wx:else class="message-bubble-wrapper">
+        <text class="ai-avatar-small">🐱</text>
+        <view class="message-bubble ai">
+          <text class="message-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{typing}}" class="typing-indicator">
+      <text class="ai-avatar-small">🐱</text>
+      <view class="typing-dots">
+        <text class="dot">·</text>
+        <text class="dot">·</text>
+        <text class="dot">·</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="input-area">
+    <input class="message-input" placeholder="输入消息..." value="{{inputText}}" bindinput="onInput" bindconfirm="onSend" />
+    <button class="send-btn {{inputText ? 'active' : ''}}" bindtap="onSend">发送</button>
+  </view>
+</view>

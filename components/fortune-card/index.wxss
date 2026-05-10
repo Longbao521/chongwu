@@ -1,0 +1,151 @@
+.fortune-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+  margin: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(102, 126, 234, 0.3);
+  color: #fff;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.loading-cat {
+  font-size: 80rpx;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20rpx); }
+}
+
+.mood-section {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.mood-emoji {
+  font-size: 100rpx;
+  margin-bottom: 10rpx;
+}
+
+.mood-text {
+  font-size: 32rpx;
+  opacity: 0.9;
+}
+
+.star-section {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.star {
+  font-size: 36rpx;
+  opacity: 0.3;
+  transition: all 0.3s;
+}
+
+.star.active {
+  opacity: 1;
+}
+
+.star-label {
+  font-size: 24rpx;
+  opacity: 0.7;
+}
+
+.lucky-section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.lucky-item {
+  text-align: center;
+  flex: 1;
+}
+
+.lucky-label {
+  font-size: 22rpx;
+  opacity: 0.7;
+  margin-bottom: 8rpx;
+}
+
+.lucky-value {
+  font-size: 26rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.color-block {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.keywords-section {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.keyword-tag {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+
+.fortune-text {
+  text-align: center;
+  font-size: 30rpx;
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-refresh, .btn-share {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 40rpx;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 0;
+}
+
+.btn-refresh::after, .btn-share::after {
+  border: none;
+}
+
+.empty {
+  text-align: center;
+  padding: 60rpx 0;
+  font-size: 28rpx;
+  opacity: 0.7;
+}

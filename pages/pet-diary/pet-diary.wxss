@@ -1,6 +1,8 @@
 /* pet-diary.wxss */
 .diary-container {
   padding: 30rpx;
+  min-height: 100vh;
+  background: #fafafa;
 }
 
 .header {
@@ -16,18 +18,95 @@
   color: #333;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.view-toggle {
+  display: flex;
+  background: #f0f0f0;
+  border-radius: 20rpx;
+  padding: 4rpx;
+}
+
+.toggle-btn {
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  color: #666;
+  border-radius: 16rpx;
+}
+
+.toggle-btn.active {
+  background: #fff;
+  color: #333;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
 .add-btn {
-  width: 80rpx;
-  height: 80rpx;
-  background: linear-gradient(135deg, #ff9500, #ff6b00);
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48rpx;
+  font-size: 40rpx;
   color: #fff;
 }
 
+/* 日历视图 */
+.calendar-view {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.current-month {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.calendar-weekdays {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.calendar-weekdays text {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.calendar-day {
+  width: 14.28%;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.calendar-day.empty {
+  color: transparent;
+}
+
+/* 日记列表 */
 .diary-list {
   display: flex;
   flex-direction: column;
@@ -41,10 +120,44 @@
   box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
 }
 
+.diary-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.diary-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.diary-mood {
+  font-size: 36rpx;
+}
+
 .diary-date {
   font-size: 24rpx;
   color: #999;
-  margin-bottom: 16rpx;
+}
+
+.diary-actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.action-edit, .action-delete {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+}
+
+.action-edit {
+  color: #667eea;
+}
+
+.action-delete {
+  color: #ff6b6b;
 }
 
 .diary-content {
@@ -61,10 +174,11 @@
   margin-top: 16rpx;
 }
 
-.summary-title {
+.summary-label {
   font-size: 24rpx;
   color: #ff9500;
   margin-bottom: 8rpx;
+  display: block;
 }
 
 .summary-text {
@@ -76,12 +190,13 @@
   display: inline-block;
   margin-top: 16rpx;
   padding: 8rpx 20rpx;
-  background: linear-gradient(135deg, #ff9500, #ff6b00);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: #fff;
   border-radius: 20rpx;
   font-size: 24rpx;
 }
 
+/* 空状态 */
 .empty-state {
   text-align: center;
   padding: 120rpx 0;
@@ -90,9 +205,25 @@
 .empty-icon {
   font-size: 120rpx;
   margin-bottom: 32rpx;
+  display: block;
 }
 
 .empty-text {
   font-size: 28rpx;
   color: #999;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 40rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+}
+
+.empty-btn::after {
+  border: none;
 }

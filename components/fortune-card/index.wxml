@@ -1,0 +1,63 @@
+<view class="fortune-card">
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-cat">🐱</view>
+    <text>运势生成中...</text>
+  </view>
+
+  <block wx:elif="{{fortune}}">
+    <!-- 猫咪心情区域 -->
+    <view class="mood-section">
+      <view class="mood-emoji">{{moodEmojis[fortune.mood]}}</view>
+      <view class="mood-text">今日心情：{{fortune.mood}}</view>
+    </view>
+
+    <!-- 运势评级 -->
+    <view class="star-section">
+      <view class="stars">
+        <block wx:for="{{5}}" wx:key="index">
+          <text class="star {{index < fortune.star_rating ? 'active' : ''}}">⭐</text>
+        </block>
+      </view>
+      <text class="star-label">综合运势</text>
+    </view>
+
+    <!-- 幸运元素 -->
+    <view class="lucky-section">
+      <view class="lucky-item">
+        <view class="lucky-label">幸运色</view>
+        <view class="lucky-value">
+          <view class="color-block" style="background: {{fortune.lucky_color.value}}"></view>
+          <text>{{fortune.lucky_color.name}}</text>
+        </view>
+      </view>
+      <view class="lucky-item">
+        <view class="lucky-label">幸运数字</view>
+        <view class="lucky-value">{{fortune.lucky_number}}</view>
+      </view>
+      <view class="lucky-item">
+        <view class="lucky-label">幸运物品</view>
+        <view class="lucky-value">{{fortune.lucky_item}}</view>
+      </view>
+    </view>
+
+    <!-- 关键词 -->
+    <view class="keywords-section">
+      <block wx:for="{{fortune.keywords}}" wx:key="index">
+        <view class="keyword-tag">{{item}}</view>
+      </block>
+    </view>
+
+    <!-- 运势语 -->
+    <view class="fortune-text">{{fortune.fortune_text}}</view>
+
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button class="btn-refresh" bindtap="onRefresh">刷新运势</button>
+      <button class="btn-share" bindtap="onShare">分享</button>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <text>暂无运势数据</text>
+  </view>
+</view>

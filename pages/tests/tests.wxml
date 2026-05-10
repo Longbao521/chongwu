@@ -1,0 +1,61 @@
+<view class="tests-page">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">趣味测试</text>
+    <text class="subtitle">了解你和猫咪的独特缘分</text>
+  </view>
+
+  <!-- 常驻测试 -->
+  <view class="section">
+    <text class="section-title">常驻测试</text>
+    <view class="test-list">
+      <view class="test-card" bindtap="onTestTap" data-type="pastlife">
+        <view class="test-icon">🔮</view>
+        <view class="test-info">
+          <text class="test-name">猫咪前世今生</text>
+          <text class="test-desc">8道题 · 揭秘猫咪的前世身份</text>
+        </view>
+        <text class="test-arrow">›</text>
+      </view>
+      <view class="test-card" bindtap="onTestTap" data-type="fate">
+        <view class="test-icon">💕</view>
+        <view class="test-info">
+          <text class="test-name">主人缘分指数</text>
+          <text class="test-desc">6道题 · 测算你们的缘分分数</text>
+        </view>
+        <text class="test-arrow">›</text>
+      </view>
+      <view class="test-card" bindtap="onTestTap" data-type="hidden">
+        <view class="test-icon">🧠</view>
+        <view class="test-info">
+          <text class="test-name">猫咪隐藏性格</text>
+          <text class="test-desc">10道题 · 发现猫咪不为人知的一面</text>
+        </view>
+        <text class="test-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 限时测试 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">本周限定</text>
+      <view class="weekly-badge">NEW</view>
+    </view>
+    <view class="test-card" bindtap="onTestTap" data-type="weekly">
+      <view class="test-icon">⭐</view>
+      <view class="test-info">
+        <text class="test-name">本周测试主题</text>
+        <text class="test-desc">5道题 · 每周一更新</text>
+      </view>
+      <text class="test-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 历史记录入口 -->
+  <view class="history-entry" bindtap="onHistoryTap">
+    <text class="history-icon">📋</text>
+    <text class="history-text">查看历史测试记录</text>
+    <text class="history-arrow">›</text>
+  </view>
+</view>

@@ -1,13 +1,36 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/mine/mine",
     "pages/logs/logs",
     "pages/pet-profile/pet-profile",
     "pages/pet-mbti/pet-mbti",
     "pages/pet-diary/pet-diary",
     "pages/pet-diary/add/add",
-    "pages/pet-tarot/pet-tarot"
+    "pages/tarot/tarot",
+    "pages/tests/tests",
+    "pages/chat/chat"
   ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/mine.png",
+        "selectedIconPath": "assets/mine-active.png"
+      }
+    ]
+  },
   "window": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "宠物智能助手",

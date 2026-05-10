@@ -1,52 +1,87 @@
-<!--index.wxml-->
 <scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    <!-- 宠物头像卡片 -->
-    <view class="pet-card" bindtap="onPetCardTap">
-      <image wx:if="{{petInfo.avatar}}" class="pet-avatar" src="{{petInfo.avatar}}" mode="aspectFill"></image>
-      <view wx:else class="pet-avatar-placeholder">
-        <text class="pet-emoji">🐾</text>
-      </view>
-      <view class="pet-info">
-        <text class="pet-name">{{petInfo.name || '添加宠物'}}</text>
-        <text class="pet-species">{{petInfo.speciesText || '点击设置宠物档案'}}</text>
-      </view>
-      <text class="pet-arrow">›</text>
-    </view>
+  <!-- 顶部欢迎语 -->
+  <view class="welcome-section">
+    <text class="welcome-greeting">你好呀 👋</text>
+    <text class="welcome-subtitle">{{petInfo.name ? petInfo.name + '今天的运势' : '添加宠物查看运势'}}</text>
+  </view>
 
-    <!-- MBTI 入口 -->
-    <view class="feature-card mbti-card" bindtap="onMbtiTap">
-      <view class="feature-icon">🧠</view>
-      <view class="feature-content">
-        <text class="feature-title">宠物MBTI</text>
-        <text class="feature-desc">探索毛孩子的性格密码</text>
-      </view>
-      <text class="feature-arrow">›</text>
-    </view>
+  <!-- 运势卡片 -->
+  <fortune-card
+    fortune="{{fortune}}"
+    loading="{{fortuneLoading}}"
+    bind:refresh="onFortuneRefresh"
+    bind:share="onShare"
+  />
 
-    <!-- 塔罗牌入口 -->
+  <!-- 多猫切换提示 -->
+  <view wx:if="{{hasMultiplePets}}" class="cat-switcher-tip">
+    <text>左右滑动切换猫咪</text>
+  </view>
+
+  <!-- 功能区标题 -->
+  <view class="section-header">
+    <text class="section-title">探索有趣</text>
+    <text class="section-subtitle">AI驱动的宠物互动体验</text>
+  </view>
+
+  <!-- 功能卡片网格 -->
+  <view class="feature-grid">
+    <!-- 塔罗牌卡片 -->
     <view class="feature-card tarot-card" bindtap="onTarotTap">
-      <view class="feature-icon">🔮</view>
-      <view class="feature-content">
-        <text class="feature-title">宠物塔罗</text>
-        <text class="feature-desc">抽取今日运势卡</text>
+      <view class="card-icon-wrap">
+        <text class="card-icon">🔮</text>
       </view>
-      <text class="feature-arrow">›</text>
+      <view class="card-content">
+        <text class="card-title">猫咪塔罗</text>
+        <text class="card-desc">三牌阵占卜</text>
+      </view>
+      <view class="card-arrow">›</view>
+      <view class="card-decoration tarot-deco"></view>
     </view>
 
-    <!-- 日记入口 -->
+    <!-- 日记卡片 -->
     <view class="feature-card diary-card" bindtap="onDiaryTap">
-      <view class="feature-icon">📖</view>
-      <view class="feature-content">
-        <text class="feature-title">宠物日记</text>
-        <text class="feature-desc">记录与毛孩子的每一天</text>
+      <view class="card-icon-wrap">
+        <text class="card-icon">📖</text>
       </view>
-      <text class="feature-arrow">›</text>
+      <view class="card-content">
+        <text class="card-title">猫咪日记</text>
+        <text class="card-desc">记录美好瞬间</text>
+      </view>
+      <view class="card-arrow">›</view>
+      <view class="card-decoration diary-deco"></view>
     </view>
 
-    <!-- 底部备注 -->
-    <view class="footer">
-      <text class="footer-text">宠物智能助手 · AI赋能养宠生活</text>
+    <!-- 测试卡片 -->
+    <view class="feature-card test-card" bindtap="onTestTap">
+      <view class="card-icon-wrap">
+        <text class="card-icon">🧪</text>
+      </view>
+      <view class="card-content">
+        <text class="card-title">趣味测试</text>
+        <text class="card-desc">了解你和猫咪</text>
+      </view>
+      <view class="card-arrow">›</view>
+      <view class="card-decoration test-deco"></view>
     </view>
+
+    <!-- 档案卡片 -->
+    <view class="feature-card profile-card" bindtap="onPetCardTap">
+      <view class="card-icon-wrap">
+        <text class="card-icon">🐱</text>
+      </view>
+      <view class="card-content">
+        <text class="card-title">宠物档案</text>
+        <text class="card-desc">管理猫咪信息</text>
+      </view>
+      <view class="card-arrow">›</view>
+      <view class="card-decoration profile-deco"></view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tips">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">点击运势卡片刷新按钮获取新运势</text>
   </view>
 </scroll-view>

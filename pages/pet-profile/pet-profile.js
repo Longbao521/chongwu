@@ -1,5 +1,6 @@
 // pet-profile.js
 const app = getApp()
+const storage = require('../../utils/storage.js')
 
 Page({
   data: {
@@ -7,13 +8,16 @@ Page({
     name: '',
     species: 'cat',
     breed: '',
-    birthday: ''
+    birthday: '',
+    gender: 'unknown',
+    editing: false,
+    petId: null
   },
 
   onLoad(options) {
     const { id } = options
     if (id) {
-      this.setData({ petId: id })
+      this.setData({ petId: id, editing: true })
       this.loadPetProfile(id)
     }
   },
@@ -22,6 +26,7 @@ Page({
     wx.chooseMedia({
       count: 1,
       mediaType: ['image'],
+      sourceType: ['album', 'camera'],
       success: res => {
         const tempFilePath = res.tempFiles[0].tempFilePath
         this.setData({ avatarUrl: tempFilePath })
@@ -45,8 +50,12 @@ Page({
     this.setData({ birthday: e.detail.value })
   },
 
+  onGenderChange(e) {
+    this.setData({ gender: e.currentTarget.dataset.gender })
+  },
+
   onSave() {
-    const { name, species, breed, birthday, avatarUrl } = this.data
+    const { name, species, breed, birthday, avatarUrl, gender, editing, petId } = this.data
 
     if (!name) {
       wx.showToast({ title: '请输入宠物名字', icon: 'none' })
@@ -58,15 +67,41 @@ Page({
       species,
       breed,
       birthday,
-      avatarUrl
+      avatar: avatarUrl,
+      gender,
+      personality_tags: []
     }
 
-    // TODO: 调用后端 API 保存
-    console.log('保存宠物档案:', petData)
+    if (editing && petId) {
+      // 更新现有宠物
+      storage.updatePet(petId, petData)
+    } else {
+      // 添加新宠物
+      storage.addPet(petData)
+    }
+
+    // 刷新全局数据
+    app.refreshGlobalData()
+
     wx.showToast({ title: '保存成功', icon: 'success' })
+
+    setTimeout(() => {
+      wx.navigateBack()
+    }, 1500)
   },
 
   loadPetProfile(id) {
-    // TODO: 调用后端 API 获取宠物信息
+    const pets = storage.getPets()
+    const pet = pets.find(p => p.id === id)
+    if (pet) {
+      this.setData({
+        name: pet.name,
+        species: pet.species || 'cat',
+        breed: pet.breed || '',
+        birthday: pet.birthday || '',
+        avatarUrl: pet.avatar || '',
+        gender: pet.gender || 'unknown'
+      })
+    }
   }
 })

@@ -1,29 +1,105 @@
-<!-- add.wxml -->
 <view class="add-container">
-  <view class="textarea-wrapper">
-    <textarea
-      class="diary-textarea"
-      placeholder="记录今天和宠物的故事..."
-      placeholder-class="placeholder-text"
-      value="{{content}}"
-      bindinput="onContentInput"
-    />
-  </view>
-
-  <view class="photo-section">
-    <text class="photo-title">📷 添加照片（可选）</text>
-    <view class="photo-list">
-      <view wx:for="{{photos}}" wx:key="index" class="photo-item">
-        <image src="{{item}}" mode="aspectFill" />
-      </view>
-      <view wx:if="{{photos.length < 9}}" class="add-photo-btn" bindtap="onAddPhoto">+</view>
+  <!-- 心情选择 -->
+  <view class="section">
+    <text class="section-title">今日心情</text>
+    <view class="mood-grid">
+      <block wx:for="{{moodEmojis}}" wx:key="index">
+        <view
+          class="mood-item {{mood === item ? 'active' : ''}}"
+          bindtap="onMoodSelect"
+          data-mood="{{item}}"
+        >
+          <text class="mood-emoji">{{item}}</text>
+        </view>
+      </block>
     </view>
   </view>
 
+  <!-- 日记内容 -->
+  <view class="section">
+    <text class="section-title">日记内容</text>
+    <textarea
+      class="diary-textarea"
+      placeholder="记录今天和猫咪的故事..."
+      placeholder-class="placeholder-text"
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="200"
+    />
+    <text class="char-count">{{content.length}}/200</text>
+  </view>
+
+  <!-- 饮食标签 -->
+  <view class="section">
+    <text class="section-title">饮食情况</text>
+    <view class="tag-row">
+      <view
+        class="tag {{dietTags.includes('正常') ? 'active' : ''}}"
+        bindtap="onDietTagToggle"
+        data-tag="正常"
+      >正常</view>
+      <view
+        class="tag {{dietTags.includes('食欲好') ? 'active' : ''}}"
+        bindtap="onDietTagToggle"
+        data-tag="食欲好"
+      >食欲好</view>
+      <view
+        class="tag {{dietTags.includes('食欲差') ? 'active' : ''}}"
+        bindtap="onDietTagToggle"
+        data-tag="食欲差"
+      >食欲差</view>
+      <view
+        class="tag {{dietTags.includes('挑食') ? 'active' : ''}}"
+        bindtap="onDietTagToggle"
+        data-tag="挑食"
+      >挑食</view>
+    </view>
+  </view>
+
+  <!-- 活动标签 -->
+  <view class="section">
+    <text class="section-title">活动情况</text>
+    <view class="tag-row">
+      <view
+        class="tag {{activityTags.includes('运动多') ? 'active' : ''}}"
+        bindtap="onActivityTagToggle"
+        data-tag="运动多"
+      >运动多</view>
+      <view
+        class="tag {{activityTags.includes('一般') ? 'active' : ''}}"
+        bindtap="onActivityTagToggle"
+        data-tag="一般"
+      >一般</view>
+      <view
+        class="tag {{activityTags.includes('宅家') ? 'active' : ''}}"
+        bindtap="onActivityTagToggle"
+        data-tag="宅家"
+      >宅家</view>
+      <view
+        class="tag {{activityTags.includes('睡觉') ? 'active' : ''}}"
+        bindtap="onActivityTagToggle"
+        data-tag="睡觉"
+      >睡觉</view>
+    </view>
+  </view>
+
+  <!-- 照片 -->
+  <view class="section">
+    <text class="section-title">添加照片（可选，最多3张）</text>
+    <view class="photo-list">
+      <view wx:for="{{photos}}" wx:key="index" class="photo-item">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="photo-remove" bindtap="onRemovePhoto" data-index="{{index}}">×</view>
+      </view>
+      <view wx:if="{{photos.length < 3}}" class="add-photo-btn" bindtap="onAddPhoto">+</view>
+    </view>
+  </view>
+
+  <!-- AI摘要预览 -->
   <view wx:if="{{aiSummary}}" class="ai-summary-box">
-    <text class="ai-summary-title">✨ AI 摘要</text>
+    <text class="ai-summary-title">✨ AI摘要预览</text>
     <text class="ai-summary-text">{{aiSummary}}</text>
-    <text wx:if="{{milestone}}" class="milestone-tag">🏆 {{milestone}}</text>
+    <view wx:if="{{aiMilestone}}" class="milestone-tag">🏆 {{aiMilestone}}</view>
   </view>
 
   <button class="submit-btn" bindtap="onSubmit">保存日记</button>

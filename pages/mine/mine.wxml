@@ -1,0 +1,72 @@
+<view class="mine-page">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="page-title">我的</text>
+  </view>
+
+  <!-- 猫咪切换区 -->
+  <view class="section cats-section">
+    <view class="section-header">
+      <text class="section-title">我的猫咪</text>
+      <text class="add-cat" bindtap="onAddCat">+ 添加</text>
+    </view>
+    <scroll-view class="cats-scroll" scroll-x>
+      <view class="cats-list">
+        <view
+          wx:for="{{pets}}"
+          wx:key="id"
+          class="cat-card {{item.id === currentPetId ? 'active' : ''}}"
+          bindtap="onSwitchCat"
+          data-id="{{item.id}}"
+        >
+          <view class="cat-avatar">
+            <text wx:if="{{!item.avatar}}" class="cat-emoji">{{item.species === 'cat' ? '🐱' : '🐶'}}</text>
+            <image wx:else src="{{item.avatar}}" mode="aspectFill" />
+          </view>
+          <text class="cat-name">{{item.name}}</text>
+          <view wx:if="{{item.id === currentPetId}}" class="active-dot"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="section">
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onMenuTap" data-type="history">
+        <text class="menu-icon">📋</text>
+        <text class="menu-text">历史记录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="settings">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="about">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="section stats-section">
+    <text class="section-title">和{{currentPetName}}的数据</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{diaryCount}}</text>
+        <text class="stat-label">篇日记</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{tarotCount}}</text>
+        <text class="stat-label">次占卜</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{testCount}}</text>
+        <text class="stat-label">次测试</text>
+      </view>
+    </view>
+  </view>
+</view>

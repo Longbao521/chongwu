@@ -1,0 +1,333 @@
+/* tarot.wxss */
+page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  color: #fff;
+}
+
+.tarot-page {
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+}
+
+/* 标题区 */
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 16rpx;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 通用section-label */
+.section-label {
+  font-size: 32rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+/* 主题选择区 */
+.theme-section {
+  padding: 40rpx 20rpx;
+}
+
+.theme-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  justify-content: center;
+  margin-bottom: 60rpx;
+}
+
+.theme-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.theme-chip.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: transparent;
+  transform: scale(1.05);
+}
+
+.chip-icon {
+  font-size: 56rpx;
+  margin-bottom: 12rpx;
+}
+
+.chip-text {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.btn-start {
+  width: 80%;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 24rpx 0;
+  border: none;
+}
+
+.btn-start.disabled {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-start::after {
+  border: none;
+}
+
+/* 抽牌区 */
+.draw-section {
+  padding: 20rpx;
+}
+
+.draw-hint {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20rpx;
+  margin-bottom: 60rpx;
+}
+
+/* 塔罗牌3D翻转 */
+.tarot-card {
+  width: 200rpx;
+  height: 300rpx;
+  perspective: 1000rpx;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.tarot-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-back, .card-front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #2d1b4e 0%, #4a2c7a 100%);
+  border: 3rpx solid rgba(255, 215, 0, 0.5);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+.card-back-emoji {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.card-back-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.card-front {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5a 100%);
+  transform: rotateY(180deg);
+  border: 3rpx solid rgba(255, 215, 0, 0.5);
+  padding: 20rpx;
+}
+
+.card-emoji {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.card-name {
+  font-size: 28rpx;
+  color: #ffd700;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-reveal {
+  width: 80%;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 24rpx 0;
+  border: none;
+}
+
+.btn-reveal.disabled {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-reveal::after {
+  border: none;
+}
+
+/* 结果区 */
+.result-section {
+  padding: 20rpx;
+}
+
+.result-cards {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 60rpx;
+  padding: 0 10rpx;
+}
+
+.result-card {
+  flex: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx 10rpx;
+  margin: 0 8rpx;
+}
+
+.result-card-position {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 16rpx;
+}
+
+.result-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-emoji {
+  font-size: 64rpx;
+  margin-bottom: 12rpx;
+}
+
+.result-name {
+  font-size: 28rpx;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+/* 解读动画 */
+.interpreting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.typing-dot {
+  font-size: 60rpx;
+  color: #667eea;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-20rpx); }
+}
+
+.interpreting-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 20rpx;
+}
+
+/* 解读内容 */
+.interpretation {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 60rpx;
+}
+
+.interp-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffd700;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.interp-content {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: pre-line;
+}
+
+/* 结果操作按钮 */
+.result-actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.btn-share, .btn-again {
+  flex: 1;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 24rpx 0;
+  border: none;
+}
+
+.btn-share {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.btn-again {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.btn-share::after, .btn-again::after {
+  border: none;
+}

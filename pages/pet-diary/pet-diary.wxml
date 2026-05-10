@@ -1,24 +1,74 @@
-<!-- pet-diary.wxml -->
 <view class="diary-container">
+  <!-- 头部 -->
   <view class="header">
-    <text class="header-title">📖 宠物日记</text>
-    <view class="add-btn" bindtap="onAddDiary">+</view>
+    <text class="header-title">📖 猫咪日记</text>
+    <view class="header-actions">
+      <!-- 视图切换 -->
+      <view class="view-toggle">
+        <view
+          class="toggle-btn {{viewMode === 'list' ? 'active' : ''}}"
+          bindtap="onViewModeChange"
+          data-mode="list"
+        >列表</view>
+        <view
+          class="toggle-btn {{viewMode === 'calendar' ? 'active' : ''}}"
+          bindtap="onViewModeChange"
+          data-mode="calendar"
+        >日历</view>
+      </view>
+      <view class="add-btn" bindtap="onAddDiary">+</view>
+    </view>
   </view>
 
-  <view wx:if="{{diaries.length > 0}}" class="diary-list">
-    <view wx:for="{{diaries}}" wx:key="id" class="diary-item" bindtap="onViewDiary" data-id="{{item.id}}">
-      <text class="diary-date">{{item.date}}</text>
-      <text class="diary-content">{{item.content}}</text>
-      <view wx:if="{{item.ai_summary}}" class="diary-summary">
-        <text class="summary-title">✨ AI 摘要</text>
-        <text class="summary-text">{{item.ai_summary}}</text>
-        <view wx:if="{{item.milestone}}" class="milestone-tag">🏆 {{item.milestone}}</view>
+  <!-- 日历视图 -->
+  <view wx:if="{{viewMode === 'calendar'}}" class="calendar-view">
+    <view class="calendar-header">
+      <text class="current-month">{{currentMonth}}</text>
+    </view>
+    <view class="calendar-weekdays">
+      <text>日</text><text>一</text><text>二</text><text>三</text><text>四</text><text>五</text><text>六</text>
+    </view>
+    <view class="calendar-grid">
+      <view
+        wx:for="{{calendarDays}}"
+        wx:key="index"
+        class="calendar-day {{item.empty ? 'empty' : ''}}"
+      >
+        {{item.day}}
       </view>
     </view>
   </view>
 
-  <view wx:else class="empty-state">
+  <!-- 列表视图 -->
+  <view wx:if="{{viewMode === 'list'}}" class="diary-list">
+    <view
+      wx:for="{{diaries}}"
+      wx:key="id"
+      class="diary-item"
+    >
+      <view class="diary-item-header" bindtap="onViewDiary" data-id="{{item.id}}">
+        <view class="diary-meta">
+          <text class="diary-mood">{{item.mood}}</text>
+          <text class="diary-date">{{item.date}}</text>
+        </view>
+        <view class="diary-actions">
+          <text class="action-edit" catchtap="onViewDiary" data-id="{{item.id}}">编辑</text>
+          <text class="action-delete" catchtap="onDeleteDiary" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      <text class="diary-content" bindtap="onViewDiary" data-id="{{item.id}}">{{item.content}}</text>
+      <view wx:if="{{item.ai_summary}}" class="diary-summary">
+        <text class="summary-label">✨ AI摘要</text>
+        <text class="summary-text">{{item.ai_summary}}</text>
+      </view>
+      <view wx:if="{{item.ai_milestone}}" class="milestone-tag">🏆 {{item.ai_milestone}}</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{diaries.length === 0 && viewMode === 'list'}}" class="empty-state">
     <text class="empty-icon">📝</text>
-    <text class="empty-text">还没有日记记录\n快去记录和宠物的美好时刻吧</text>
+    <text class="empty-text">还没有日记记录\n快去记录和猫咪的美好时刻吧</text>
+    <button class="empty-btn" bindtap="onAddDiary">写日记</button>
   </view>
 </view>

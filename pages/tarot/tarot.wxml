@@ -1,0 +1,96 @@
+<view class="tarot-page">
+  <!-- 标题区 -->
+  <view class="header">
+    <text class="title">猫咪塔罗</text>
+    <text class="subtitle">三牌阵占卜 · 过去 · 现在 · 未来</text>
+  </view>
+
+  <!-- 主题选择 -->
+  <view wx:if="{{step === 'theme'}}" class="theme-section">
+    <text class="section-label">选择占卜主题</text>
+    <view class="theme-chips">
+      <block wx:for="{{themes}}" wx:key="id">
+        <view
+          class="theme-chip {{selectedTheme === item.id ? 'active' : ''}}"
+          bindtap="onThemeSelect"
+          data-theme="{{item.id}}"
+        >
+          <text class="chip-icon">{{item.icon}}</text>
+          <text class="chip-text">{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+    <button class="btn-start {{selectedTheme ? '' : 'disabled'}}" bindtap="onStartDraw">开始抽牌</button>
+  </view>
+
+  <!-- 抽牌区 -->
+  <view wx:if="{{step === 'draw'}}" class="draw-section">
+    <text class="section-label">选择一张卡牌</text>
+    <text class="draw-hint">点击下方任意卡牌进行抽取</text>
+
+    <!-- 9张牌网格 -->
+    <view class="card-grid">
+      <block wx:for="{{cards}}" wx:key="index">
+        <view
+          class="tarot-card {{item.flipped ? 'flipped' : ''}}"
+          bindtap="onCardTap"
+          data-index="{{index}}"
+        >
+          <view class="card-inner">
+            <!-- 背面 -->
+            <view class="card-back">
+              <text class="card-back-emoji">🌙</text>
+              <text class="card-back-text">点击抽牌</text>
+            </view>
+            <!-- 正面 -->
+            <view class="card-front">
+              <text class="card-emoji">{{item.emoji}}</text>
+              <text class="card-name">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <button class="btn-reveal {{selectedCards.length === 3 ? '' : 'disabled'}}" bindtap="onReveal">
+      揭示命运
+    </button>
+  </view>
+
+  <!-- 结果区 -->
+  <view wx:if="{{step === 'result'}}" class="result-section">
+    <text class="section-label">占卜结果</text>
+
+    <!-- 三牌阵展示 -->
+    <view class="result-cards">
+      <block wx:for="{{selectedCards}}" wx:key="index">
+        <view class="result-card">
+          <view class="result-card-position">{{positions[index]}}</view>
+          <view class="result-card-content">
+            <text class="result-emoji">{{item.emoji}}</text>
+            <text class="result-name">{{item.name}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- AI解读 -->
+    <view wx:if="{{interpreting}}" class="interpreting">
+      <text class="typing-dot">·</text>
+      <text class="typing-dot">·</text>
+      <text class="typing-dot">·</text>
+      <text class="interpreting-text">猫咪占卜师正在解读...</text>
+    </view>
+
+    <view wx:elif="{{interpretation}}" class="interpretation">
+      <text class="interp-title">✨ 运势解读</text>
+      <text class="interp-content">{{interpretation}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="result-actions">
+      <button class="btn-share" bindtap="onShare">分享结果</button>
+      <button class="btn-again" bindtap="onAgain">再占一卦</button>
+    </view>
+  </view>
+</view>
