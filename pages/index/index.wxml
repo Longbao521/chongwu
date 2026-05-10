@@ -1,4 +1,4 @@
-<scroll-view class="scrollarea" scroll-y type="list">
+<scroll-view class="scrollarea" scroll-y type="list" bind:scroll="onScroll">
   <!-- 顶部欢迎语 -->
   <view class="welcome-section">
     <text class="welcome-greeting">你好呀 👋</text>
@@ -25,8 +25,13 @@
   </view>
 
   <!-- 功能卡片网格 -->
-  <view class="feature-grid">
-    <view class="feature-card tarot-card" bindtap="onTarotTap">
+  <view class="feature-grid" id="featureGrid">
+    <view
+      class="feature-card tarot-card {{cardsAnimated ? 'animate-in' : ''}}"
+      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
+      bindtap="onTarotTap"
+      data-index="0"
+    >
       <view class="card-icon-wrap">
         <text class="card-icon">🔮</text>
       </view>
@@ -34,11 +39,16 @@
         <text class="card-title">猫咪塔罗</text>
         <text class="card-desc">三牌阵占卜</text>
       </view>
-      <view class="card-arrow">›</view>
+      <text class="card-arrow">›</text>
       <view class="card-decoration tarot-deco"></view>
     </view>
 
-    <view class="feature-card diary-card" bindtap="onDiaryTap">
+    <view
+      class="feature-card diary-card {{cardsAnimated ? 'animate-in' : ''}}"
+      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
+      bindtap="onDiaryTap"
+      data-index="1"
+    >
       <view class="card-icon-wrap">
         <text class="card-icon">📖</text>
       </view>
@@ -46,11 +56,16 @@
         <text class="card-title">猫咪日记</text>
         <text class="card-desc">记录美好瞬间</text>
       </view>
-      <view class="card-arrow">›</view>
+      <text class="card-arrow">›</text>
       <view class="card-decoration diary-deco"></view>
     </view>
 
-    <view class="feature-card test-card" bindtap="onTestTap">
+    <view
+      class="feature-card test-card {{cardsAnimated ? 'animate-in' : ''}}"
+      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
+      bindtap="onTestTap"
+      data-index="2"
+    >
       <view class="card-icon-wrap">
         <text class="card-icon">🧪</text>
       </view>
@@ -58,11 +73,16 @@
         <text class="card-title">趣味测试</text>
         <text class="card-desc">了解你和猫咪</text>
       </view>
-      <view class="card-arrow">›</view>
+      <text class="card-arrow">›</text>
       <view class="card-decoration test-deco"></view>
     </view>
 
-    <view class="feature-card profile-card" bindtap="onPetCardTap">
+    <view
+      class="feature-card profile-card {{cardsAnimated ? 'animate-in' : ''}}"
+      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
+      bindtap="onPetCardTap"
+      data-index="3"
+    >
       <view class="card-icon-wrap">
         <text class="card-icon">🐱</text>
       </view>
@@ -70,7 +90,7 @@
         <text class="card-title">宠物档案</text>
         <text class="card-desc">管理猫咪信息</text>
       </view>
-      <view class="card-arrow">›</view>
+      <text class="card-arrow">›</text>
       <view class="card-decoration profile-deco"></view>
     </view>
   </view>

@@ -47,25 +47,31 @@ const interpretations = {
 
 Page({
   data: {
-    step: 'theme', // theme | draw | result
+    step: 'theme',
     themes: themes,
     selectedTheme: null,
     cards: [],
     selectedCards: [],
     positions: positions,
     interpretation: '',
-    interpreting: false
+    interpreting: false,
+    themesAnimated: false,
+    cardsAnimated: false,
+    resultCardsAnimated: false
   },
 
   onLoad() {
-    this.initCards()
+    setTimeout(() => {
+      this.setData({ themesAnimated: true })
+    }, 100)
   },
 
   initCards() {
-    // 初始化9张牌（3x3网格）
     const cards = Array.from({ length: 9 }, (_, i) => ({
       index: i,
       flipped: false,
+      floating: false,
+      selected: false,
       emoji: '',
       name: '',
       id: ''
@@ -83,7 +89,7 @@ Page({
       wx.showToast({ title: '请先选择占卜主题', icon: 'none' })
       return
     }
-    this.setData({ step: 'draw' })
+    this.setData({ step: 'draw', cardsAnimated: true })
     this.initCards()
   },
 
@@ -94,35 +100,51 @@ Page({
     // 已经有3张牌了，不能再选
     if (selectedCards.length >= 3) return
 
-    // 已经翻过的不能再选
-    if (cards[index].flipped) return
+    // 已经翻过或正在漂浮的不能再选
+    if (cards[index].flipped || cards[index].floating) return
 
     // 随机选一张牌
     const randomIndex = Math.floor(Math.random() * tarotDeck.length)
     const card = tarotDeck[randomIndex]
 
-    // 更新卡牌状态
+    // 更新卡牌状态 - 标记为漂浮
     const newCards = [...cards]
     newCards[index] = {
       ...newCards[index],
+      floating: true,
       flipped: true,
       emoji: card.emoji,
       name: card.name,
       id: card.id
     }
 
-    // 添加到选中列表
-    const newSelectedCards = [...selectedCards, card]
-
     this.setData({
-      cards: newCards,
-      selectedCards: newSelectedCards
+      cards: newCards
     })
 
-    // 如果选了3张，延迟进入结果
-    if (newSelectedCards.length === 3) {
-      wx.showToast({ title: '三张牌已选完', icon: 'success' })
-    }
+    // 漂浮动画结束后，将卡牌移到已选列表
+    setTimeout(() => {
+      const newCards = [...this.data.cards]
+      const newSelectedCards = [...this.data.selectedCards, card]
+
+      // 标记卡牌为已选中（隐藏）
+      newCards[index] = {
+        ...newCards[index],
+        floating: false,
+        selected: true
+      }
+
+      this.setData({
+        cards: newCards,
+        selectedCards: newSelectedCards
+      })
+
+      // 如果选了3张，提示
+      if (newSelectedCards.length === 3) {
+        wx.vibrateShort({ success: true })
+        wx.showToast({ title: '三张牌已选完', icon: 'success' })
+      }
+    }, 800)
   },
 
   onReveal() {
@@ -131,18 +153,13 @@ Page({
       return
     }
 
-    this.setData({ step: 'result', interpreting: true })
+    this.setData({ step: 'result', interpreting: true, resultCardsAnimated: true })
 
-    // 模拟AI解读延迟
     setTimeout(() => {
       const { selectedCards, selectedTheme } = this.data
       const themeName = themes.find(t => t.id === selectedTheme)?.name || '综合'
-
-      // 生成综合解读
-      const cardNames = selectedCards.map(c => c.name).join('、')
       const cardIds = selectedCards.map(c => c.id)
 
-      // 简单的综合解读
       const interp1 = interpretations[cardIds[0]] || ''
       const interp2 = interpretations[cardIds[1]] || ''
       const interp3 = interpretations[cardIds[2]] || ''
@@ -154,7 +171,6 @@ Page({
         interpreting: false
       })
 
-      // 保存记录
       const pet = getApp().getCurrentPet()
       if (pet) {
         storage.addTarotReading({
@@ -216,8 +232,13 @@ Page({
       step: 'theme',
       selectedTheme: null,
       interpretation: '',
-      selectedCards: []
+      selectedCards: [],
+      themesAnimated: false,
+      cardsAnimated: false,
+      resultCardsAnimated: false
     })
-    this.initCards()
+    setTimeout(() => {
+      this.setData({ themesAnimated: true })
+    }, 100)
   }
 })

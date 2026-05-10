@@ -11,7 +11,7 @@
     <view class="theme-chips">
       <block wx:for="{{themes}}" wx:key="id">
         <view
-          class="theme-chip {{selectedTheme === item.id ? 'active' : ''}}"
+          class="theme-chip {{selectedTheme === item.id ? 'active' : ''}} {{themesAnimated ? 'animate-in' : ''}}"
           bindtap="onThemeSelect"
           data-theme="{{item.id}}"
         >
@@ -20,41 +20,69 @@
         </view>
       </block>
     </view>
-    <button class="btn-start {{selectedTheme ? '' : 'disabled'}}" bindtap="onStartDraw">开始抽牌</button>
+    <button
+      class="btn-start {{selectedTheme ? '' : 'disabled'}}"
+      bindtap="onStartDraw"
+    >开始抽牌</button>
   </view>
 
   <!-- 抽牌区 -->
   <view wx:if="{{step === 'draw'}}" class="draw-section">
     <text class="section-label">选择一张卡牌</text>
-    <text class="draw-hint">点击下方任意卡牌进行抽取</text>
 
-    <!-- 9张牌网格 -->
-    <view class="card-grid">
-      <block wx:for="{{cards}}" wx:key="index">
-        <view
-          class="tarot-card {{item.flipped ? 'flipped' : ''}}"
-          bindtap="onCardTap"
-          data-index="{{index}}"
-        >
-          <view class="card-inner">
-            <!-- 背面 -->
-            <view class="card-back">
-              <text class="card-back-emoji">🌙</text>
-              <text class="card-back-text">点击抽牌</text>
-            </view>
-            <!-- 正面 -->
-            <view class="card-front">
-              <text class="card-emoji">{{item.emoji}}</text>
-              <text class="card-name">{{item.name}}</text>
-            </view>
-          </view>
+    <!-- 顶部卡槽 - 已选卡牌 -->
+    <view class="selected-slots">
+      <view class="slot {{selectedCards.length > 0 ? 'filled' : ''}}" wx:for="{{3}}" wx:key="index">
+        <view wx:if="{{selectedCards[index]}}" class="slot-card">
+          <text class="slot-emoji">{{selectedCards[index].emoji}}</text>
+          <text class="slot-name">{{selectedCards[index].name}}</text>
         </view>
-      </block>
+        <view wx:else class="slot-empty">
+          <text class="slot-placeholder">{{index === 0 ? '过去' : index === 1 ? '现在' : '未来'}}</text>
+        </view>
+      </view>
     </view>
 
-    <button class="btn-reveal {{selectedCards.length === 3 ? '' : 'disabled'}}" bindtap="onReveal">
-      揭示命运
-    </button>
+    <!-- 齿轮旋转区域 -->
+    <view class="gear-container">
+      <!-- 中央神秘光圈 -->
+      <view class="gear-center">
+        <text class="gear-center-icon">✧</text>
+      </view>
+
+      <!-- 旋转齿轮 -->
+      <view class="gear-wheel {{cardsAnimated ? 'spinning' : ''}}">
+        <block wx:for="{{cards}}" wx:key="index">
+          <view
+            class="gear-card {{item.floating ? 'floating' : ''}} {{item.selected ? 'selected' : ''}}"
+            style="--angle: {{item.index * 40}}deg"
+            bindtap="onCardTap"
+            data-index="{{index}}"
+          >
+            <view class="card-inner {{item.flipped ? 'flipped' : ''}}">
+              <!-- 背面 -->
+              <view class="card-back">
+                <text class="card-back-emoji">🌙</text>
+                <text class="card-back-text">点击</text>
+              </view>
+              <!-- 正面 -->
+              <view class="card-front">
+                <text class="card-emoji">{{item.emoji}}</text>
+                <text class="card-name">{{item.name}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 提示 -->
+    <text class="draw-hint">触碰卡牌，选出你的命运</text>
+
+    <button
+      class="btn-reveal {{selectedCards.length === 3 ? '' : 'disabled'}}"
+      bindtap="onReveal"
+    >揭示命运</button>
   </view>
 
   <!-- 结果区 -->
@@ -64,7 +92,7 @@
     <!-- 三牌阵展示 -->
     <view class="result-cards">
       <block wx:for="{{selectedCards}}" wx:key="index">
-        <view class="result-card">
+        <view class="result-card {{resultCardsAnimated ? 'animate-in' : ''}}">
           <view class="result-card-position">{{positions[index]}}</view>
           <view class="result-card-content">
             <text class="result-emoji">{{item.emoji}}</text>

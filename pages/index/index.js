@@ -47,7 +47,8 @@ Page({
     petInfo: null,
     fortune: null,
     fortuneLoading: false,
-    hasMultiplePets: false
+    hasMultiplePets: false,
+    cardsAnimated: false
   },
 
   onLoad() {
@@ -56,6 +57,10 @@ Page({
 
   onShow() {
     this.loadData()
+    // 触发卡片动画
+    setTimeout(() => {
+      this.setData({ cardsAnimated: true })
+    }, 100)
   },
 
   loadData() {

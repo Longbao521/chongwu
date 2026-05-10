@@ -1,19 +1,48 @@
 /* tarot.wxss */
 page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(180deg, #0a0a12 0%, #12121f 50%, #0a0a12 100%);
   color: #fff;
 }
 
 .tarot-page {
   min-height: 100vh;
   padding: 40rpx 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 星空背景装饰 */
+.tarot-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(2rpx 2rpx at 50rpx 100rpx, rgba(255, 215, 0, 0.3), transparent),
+    radial-gradient(2rpx 2rpx at 200rpx 300rpx, rgba(255, 215, 0, 0.2), transparent),
+    radial-gradient(1rpx 1rpx at 100rpx 200rpx, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1rpx 1rpx at 300rpx 150rpx, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2rpx 2rpx at 80rpx 400rpx, rgba(255, 215, 0, 0.25), transparent),
+    radial-gradient(1rpx 1rpx at 250rpx 450rpx, rgba(255, 255, 255, 0.35), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tarot-page > view {
+  position: relative;
+  z-index: 1;
 }
 
 /* 标题区 */
 .header {
   text-align: center;
-  margin-bottom: 60rpx;
+  margin-bottom: 48rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .title {
@@ -21,78 +50,133 @@ page {
   font-weight: 700;
   display: block;
   margin-bottom: 16rpx;
-  letter-spacing: 4rpx;
+  letter-spacing: 6rpx;
+  background: linear-gradient(135deg, #ffd700 0%, #ff9500 50%, #ffd700 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .subtitle {
-  font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 3rpx;
 }
 
 /* 通用section-label */
 .section-label {
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: 600;
   display: block;
-  margin-bottom: 30rpx;
+  margin-bottom: 32rpx;
   text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 2rpx;
 }
 
 /* 主题选择区 */
 .theme-section {
   padding: 40rpx 20rpx;
+  opacity: 0;
+  animation: fadeIn 0.4s ease 0.2s forwards;
 }
 
 .theme-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 24rpx;
+  gap: 20rpx;
   justify-content: center;
-  margin-bottom: 60rpx;
+  margin-bottom: 56rpx;
 }
 
 .theme-chip {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30rpx 40rpx;
-  background: rgba(255, 255, 255, 0.08);
+  padding: 28rpx 36rpx;
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 24rpx;
-  border: 2rpx solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: scale(0.8);
 }
 
+.theme-chip.animate-in {
+  animation: chipEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.theme-chip:nth-child(1).animate-in { animation-delay: 0.1s; }
+.theme-chip:nth-child(2).animate-in { animation-delay: 0.15s; }
+.theme-chip:nth-child(3).animate-in { animation-delay: 0.2s; }
+.theme-chip:nth-child(4).animate-in { animation-delay: 0.25s; }
+.theme-chip:nth-child(5).animate-in { animation-delay: 0.3s; }
+
 .theme-chip.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-color: transparent;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 149, 0, 0.15) 100%);
+  border-color: rgba(255, 215, 0, 0.5);
   transform: scale(1.05);
+  box-shadow: 0 8rpx 32rpx rgba(255, 215, 0, 0.15);
+}
+
+.theme-chip:active {
+  transform: scale(0.95);
 }
 
 .chip-icon {
-  font-size: 56rpx;
-  margin-bottom: 12rpx;
+  font-size: 52rpx;
+  margin-bottom: 10rpx;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-chip.active .chip-icon {
+  transform: scale(1.15) rotate(-5deg);
 }
 
 .chip-text {
-  font-size: 28rpx;
-  color: #fff;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.3s ease;
 }
 
+.theme-chip.active .chip-text {
+  color: #ffd700;
+}
+
+/* 开始按钮 */
 .btn-start {
   width: 80%;
   margin: 0 auto;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  background: linear-gradient(135deg, #ffd700 0%, #ff9500 100%);
+  color: #1a1a2e;
   border-radius: 50rpx;
   font-size: 32rpx;
-  font-weight: 600;
-  padding: 24rpx 0;
+  font-weight: 700;
+  padding: 26rpx 0;
   border: none;
+  letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 215, 0, 0.25);
+  opacity: 0;
+  transform: translateY(20rpx);
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-start:active {
+  transform: scale(0.96);
 }
 
 .btn-start.disabled {
-  background: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
 }
 
 .btn-start::after {
@@ -101,41 +185,199 @@ page {
 
 /* 抽牌区 */
 .draw-section {
-  padding: 20rpx;
+  padding: 20rpx 0;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+  position: relative;
 }
 
-.draw-hint {
-  font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.6);
+/* 顶部卡槽 */
+.selected-slots {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 48rpx;
+  padding: 0 20rpx;
+}
+
+.slot {
+  width: 180rpx;
+  height: 220rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2rpx dashed rgba(255, 215, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slot.filled {
+  background: linear-gradient(145deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 149, 0, 0.05) 100%);
+  border: 2rpx solid rgba(255, 215, 0, 0.4);
+  animation: slotFill 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slotFill {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.slot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slot-placeholder {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 2rpx;
+}
+
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 16rpx;
+}
+
+.slot-emoji {
+  font-size: 56rpx;
+  margin-bottom: 12rpx;
+}
+
+.slot-name {
+  font-size: 24rpx;
+  color: #ffd700;
+  font-weight: 600;
   text-align: center;
-  display: block;
+}
+
+/* 齿轮容器 */
+.gear-container {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 40rpx;
 }
 
-.card-grid {
+/* 中央神秘光圈 */
+.gear-center {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+  border: 2rpx solid rgba(255, 215, 0, 0.2);
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 20rpx;
-  margin-bottom: 60rpx;
+  z-index: 10;
+  animation: centerPulse 2s ease-in-out infinite;
 }
 
-/* 塔罗牌3D翻转 */
-.tarot-card {
-  width: 200rpx;
-  height: 300rpx;
+@keyframes centerPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 30rpx rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 50rpx rgba(255, 215, 0, 0.2);
+  }
+}
+
+.gear-center-icon {
+  font-size: 40rpx;
+  color: rgba(255, 215, 0, 0.6);
+  animation: starRotate 4s linear infinite;
+}
+
+@keyframes starRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 旋转齿轮 */
+.gear-wheel {
+  position: relative;
+  width: 500rpx;
+  height: 500rpx;
+  transform-style: preserve-3d;
+  perspective: 1200rpx;
+}
+
+.gear-wheel.spinning {
+  animation: gearSpin 20s linear infinite;
+}
+
+@keyframes gearSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 齿轮卡牌 */
+.gear-card {
+  position: absolute;
+  width: 160rpx;
+  height: 240rpx;
+  left: 50%;
+  top: 50%;
+  margin-left: -80rpx;
+  margin-top: -120rpx;
+  transform-origin: center center;
+  /* 9张牌，每张间隔40度 */
+  transform: rotate(var(--angle)) translateX(180rpx);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   perspective: 1000rpx;
 }
 
-.card-inner {
+.gear-card.floating {
+  animation: cardFloatUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 100;
+}
+
+@keyframes cardFloatUp {
+  0% {
+    transform: rotate(var(--angle)) translateX(180rpx) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(0deg) translateY(-200rpx) translateX(0) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) translateY(-300rpx) translateX(0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.gear-card.selected {
+  opacity: 0;
+}
+
+.gear-card:active .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 齿轮卡牌内部 */
+.gear-card .card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s ease;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   transform-style: preserve-3d;
 }
 
-.tarot-card.flipped .card-inner {
+.gear-card .card-inner.flipped {
   transform: rotateY(180deg);
 }
 
@@ -144,63 +386,120 @@ page {
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
-  border-radius: 20rpx;
+  border-radius: 16rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
+/* 卡片背面 */
 .card-back {
-  background: linear-gradient(135deg, #2d1b4e 0%, #4a2c7a 100%);
+  background: linear-gradient(145deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%);
   border: 3rpx solid rgba(255, 215, 0, 0.5);
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 8rpx 32rpx rgba(0, 0, 0, 0.5),
+    inset 0 0 40rpx rgba(255, 215, 0, 0.05);
+}
+
+/* 卡片背面星象装饰 */
+.card-back::before {
+  content: '✧';
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  font-size: 20rpx;
+  color: rgba(255, 215, 0, 0.4);
+}
+
+.card-back::after {
+  content: '✧';
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  font-size: 20rpx;
+  color: rgba(255, 215, 0, 0.4);
 }
 
 .card-back-emoji {
-  font-size: 72rpx;
-  margin-bottom: 16rpx;
+  font-size: 52rpx;
+  margin-bottom: 12rpx;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 8rpx rgba(255, 215, 0, 0.3)); }
+  to { filter: drop-shadow(0 0 16rpx rgba(255, 215, 0, 0.6)); }
 }
 
 .card-back-text {
-  font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2rpx;
 }
 
+/* 卡片正面 */
 .card-front {
-  background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5a 100%);
+  background: linear-gradient(145deg, #12121f 0%, #1a1a3a 100%);
   transform: rotateY(180deg);
   border: 3rpx solid rgba(255, 215, 0, 0.5);
   padding: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.5);
 }
 
 .card-emoji {
-  font-size: 80rpx;
-  margin-bottom: 16rpx;
+  font-size: 60rpx;
+  margin-bottom: 12rpx;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.3));
 }
 
 .card-name {
-  font-size: 28rpx;
+  font-size: 24rpx;
   color: #ffd700;
   font-weight: 600;
   text-align: center;
+  letter-spacing: 1rpx;
 }
 
+/* 提示 */
+.draw-hint {
+  display: block;
+  text-align: center;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 32rpx;
+  animation: pulse 3s ease-in-out infinite;
+  letter-spacing: 2rpx;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.02); }
+}
+
+/* 揭示按钮 */
 .btn-reveal {
   width: 80%;
   margin: 0 auto;
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
   color: #fff;
   border-radius: 50rpx;
   font-size: 32rpx;
   font-weight: 600;
-  padding: 24rpx 0;
+  padding: 26rpx 0;
   border: none;
+  box-shadow: 0 8rpx 32rpx rgba(245, 87, 108, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-reveal:active {
+  transform: scale(0.96);
 }
 
 .btn-reveal.disabled {
-  background: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
 }
 
 .btn-reveal::after {
@@ -210,28 +509,49 @@ page {
 /* 结果区 */
 .result-section {
   padding: 20rpx;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
 }
 
 .result-cards {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 60rpx;
-  padding: 0 10rpx;
+  margin-bottom: 48rpx;
+  padding: 0 8rpx;
 }
 
 .result-card {
   flex: 1;
   text-align: center;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 20rpx;
-  padding: 30rpx 10rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-radius: 24rpx;
+  padding: 32rpx 12rpx;
   margin: 0 8rpx;
+  border: 1rpx solid rgba(255, 215, 0, 0.15);
+  opacity: 0;
+  transform: translateY(30rpx) scale(0.9);
+}
+
+.result-card.animate-in {
+  animation: resultEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.result-card:nth-child(1).animate-in { animation-delay: 0.1s; }
+.result-card:nth-child(2).animate-in { animation-delay: 0.2s; }
+.result-card:nth-child(3).animate-in { animation-delay: 0.3s; }
+
+@keyframes resultEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .result-card-position {
-  font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 16rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 20rpx;
+  letter-spacing: 2rpx;
 }
 
 .result-card-content {
@@ -242,13 +562,15 @@ page {
 
 .result-emoji {
   font-size: 64rpx;
-  margin-bottom: 12rpx;
+  margin-bottom: 16rpx;
+  filter: drop-shadow(0 4rpx 12rpx rgba(0, 0, 0, 0.3));
 }
 
 .result-name {
-  font-size: 28rpx;
+  font-size: 26rpx;
   color: #ffd700;
   font-weight: 600;
+  letter-spacing: 1rpx;
 }
 
 /* 解读动画 */
@@ -260,74 +582,148 @@ page {
 }
 
 .typing-dot {
-  font-size: 60rpx;
-  color: #667eea;
+  font-size: 64rpx;
+  color: #ffd700;
   animation: bounce 1.4s infinite ease-in-out;
 }
 
 .typing-dot:nth-child(1) { animation-delay: 0s; }
-.typing-dot:nth-child(2) { animation-delay: 0.2s; }
-.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
 
 @keyframes bounce {
   0%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-20rpx); }
+  40% { transform: translateY(-24rpx); }
 }
 
 .interpreting-text {
   font-size: 28rpx;
   color: rgba(255, 255, 255, 0.6);
-  margin-top: 20rpx;
+  margin-top: 24rpx;
+  letter-spacing: 1rpx;
 }
 
 /* 解读内容 */
 .interpretation {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 24rpx;
-  padding: 40rpx 30rpx;
-  margin-bottom: 60rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 28rpx;
+  padding: 44rpx 32rpx;
+  margin-bottom: 48rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  animation: interpEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+@keyframes interpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .interp-title {
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: 600;
   color: #ffd700;
   display: block;
-  margin-bottom: 24rpx;
+  margin-bottom: 28rpx;
+  letter-spacing: 1rpx;
 }
 
 .interp-content {
   font-size: 28rpx;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.85);
   white-space: pre-line;
 }
 
 /* 结果操作按钮 */
 .result-actions {
   display: flex;
-  gap: 24rpx;
+  gap: 20rpx;
+  padding: 0 10rpx;
 }
 
 .btn-share, .btn-again {
   flex: 1;
   border-radius: 50rpx;
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: 600;
   padding: 24rpx 0;
   border: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-share:active, .btn-again:active {
+  transform: scale(0.96);
 }
 
 .btn-share {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: #fff;
+  box-shadow: 0 6rpx 24rpx rgba(102, 126, 234, 0.3);
 }
 
 .btn-again {
   background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
 }
 
 .btn-share::after, .btn-again::after {
   border: none;
+}
+
+/* 关键帧动画 */
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chipEnter {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .theme-section,
+  .theme-chip,
+  .btn-start,
+  .draw-section,
+  .draw-hint,
+  .gear-wheel,
+  .gear-center,
+  .gear-card,
+  .card-inner,
+  .card-back-emoji,
+  .btn-reveal,
+  .result-section,
+  .result-card,
+  .interpreting,
+  .typing-dot,
+  .interpretation,
+  .interp-title,
+  .interp-content,
+  .result-actions,
+  .selected-slots,
+  .slot {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
