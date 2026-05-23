@@ -1,22 +1,23 @@
 <scroll-view class="scrollarea" scroll-y type="list" bind:scroll="onScroll">
-  <!-- 顶部欢迎语 -->
+  <!-- 欢迎区 - 重构 -->
   <view class="welcome-section">
-    <text class="welcome-greeting">你好呀 👋</text>
-    <text class="welcome-subtitle">{{petInfo.name ? petInfo.name + '今天的运势' : '添加宠物查看运势'}}</text>
+    <text class="welcome-greeting">{{petInfo.name ? '你好,' + petInfo.name : '添加宠物'}}</text>
+    <text class="welcome-date">{{currentDate}}</text>
+    <text class="welcome-subtitle">{{petInfo.name ? '今日运势预告' : '开启猫咪运势之旅'}}</text>
   </view>
 
-  <!-- 运势卡片 -->
-  <fortune-card
-    fortune="{{fortune}}"
-    loading="{{fortuneLoading}}"
-    bind:refresh="onFortuneRefresh"
-    bind:share="onShare"
-  />
-
-  <!-- 多猫切换提示 -->
-  <view wx:if="{{hasMultiplePets}}" class="cat-switcher-tip">
-    <text>左右滑动切换猫咪</text>
+  <!-- 运势卡片 - 深色沉浸 -->
+  <view class="fortune-card-wrapper">
+    <fortune-card
+      fortune="{{fortune}}"
+      loading="{{fortuneLoading}}"
+      bind:refresh="onFortuneRefresh"
+      bind:share="onShare"
+    />
   </view>
+
+  <!-- 时间线日历 -->
+  <timeline wx:if="{{currentPetId}}" petId="{{currentPetId}}" />
 
   <!-- 功能区标题 -->
   <view class="section-header">
@@ -24,74 +25,42 @@
     <text class="section-subtitle">AI驱动的宠物互动体验</text>
   </view>
 
-  <!-- 功能卡片网格 -->
-  <view class="feature-grid" id="featureGrid">
-    <view
-      class="feature-card tarot-card {{cardsAnimated ? 'animate-in' : ''}}"
-      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
-      bindtap="onTarotTap"
-      data-index="0"
-    >
+  <!-- 功能卡片 - 2x2网格 -->
+  <view class="feature-grid">
+    <view class="feature-card tarot-card {{cardsAnimated ? 'animate-in' : ''}}" bindtap="onTarotTap">
       <view class="card-icon-wrap">
         <text class="card-icon">🔮</text>
       </view>
-      <view class="card-content">
-        <text class="card-title">猫咪塔罗</text>
-        <text class="card-desc">三牌阵占卜</text>
-      </view>
-      <text class="card-arrow">›</text>
+      <text class="card-title">猫咪塔罗</text>
+      <text class="card-desc">三牌阵占卜</text>
       <view class="card-decoration tarot-deco"></view>
     </view>
 
-    <view
-      class="feature-card diary-card {{cardsAnimated ? 'animate-in' : ''}}"
-      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
-      bindtap="onDiaryTap"
-      data-index="1"
-    >
+    <view class="feature-card diary-card {{cardsAnimated ? 'animate-in' : ''}}" bindtap="onDiaryTap">
       <view class="card-icon-wrap">
         <text class="card-icon">📖</text>
       </view>
-      <view class="card-content">
-        <text class="card-title">猫咪日记</text>
-        <text class="card-desc">记录美好瞬间</text>
-      </view>
-      <text class="card-arrow">›</text>
+      <text class="card-title">猫咪日记</text>
+      <text class="card-desc">记录美好瞬间</text>
       <view class="card-decoration diary-deco"></view>
     </view>
 
-    <view
-      class="feature-card test-card {{cardsAnimated ? 'animate-in' : ''}}"
-      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
-      bindtap="onTestTap"
-      data-index="2"
-    >
+    <view class="feature-card test-card {{cardsAnimated ? 'animate-in' : ''}}" bindtap="onTestTap">
       <view class="card-icon-wrap">
         <text class="card-icon">🧪</text>
       </view>
-      <view class="card-content">
-        <text class="card-title">趣味测试</text>
-        <text class="card-desc">了解你和猫咪</text>
-      </view>
-      <text class="card-arrow">›</text>
+      <text class="card-title">趣味测试</text>
+      <text class="card-desc">了解你和猫咪</text>
       <view class="card-decoration test-deco"></view>
     </view>
 
-    <view
-      class="feature-card profile-card {{cardsAnimated ? 'animate-in' : ''}}"
-      style="animation-delay: {{index === 0 ? '0.2s' : index === 1 ? '0.3s' : index === 2 ? '0.4s' : '0.5s'}}"
-      bindtap="onPetCardTap"
-      data-index="3"
-    >
+    <view class="feature-card settings-card {{cardsAnimated ? 'animate-in' : ''}}" bindtap="onSettingsTap">
       <view class="card-icon-wrap">
-        <text class="card-icon">🐱</text>
+        <text class="card-icon">⚙️</text>
       </view>
-      <view class="card-content">
-        <text class="card-title">宠物档案</text>
-        <text class="card-desc">管理猫咪信息</text>
-      </view>
-      <text class="card-arrow">›</text>
-      <view class="card-decoration profile-deco"></view>
+      <text class="card-title">宠物设置</text>
+      <text class="card-desc">管理宠物档案</text>
+      <view class="card-decoration settings-deco"></view>
     </view>
   </view>
 

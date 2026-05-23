@@ -19,6 +19,49 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
   ctx.fill()
 }
 
+function measureCanvasText(ctx, text, fallbackSize) {
+  if (ctx.measureText) {
+    try {
+      return ctx.measureText(text).width
+    } catch (e) {
+      return String(text).length * fallbackSize
+    }
+  }
+  return String(text).length * fallbackSize
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines, fontSize) {
+  const content = String(text || '').replace(/\n+/g, ' ').trim()
+  const chars = content.split('')
+  const lines = []
+  let currentLine = ''
+
+  chars.forEach(char => {
+    const nextLine = currentLine + char
+    if (measureCanvasText(ctx, nextLine, fontSize) > maxWidth && currentLine) {
+      lines.push(currentLine)
+      currentLine = char
+    } else {
+      currentLine = nextLine
+    }
+  })
+
+  if (currentLine) {
+    lines.push(currentLine)
+  }
+
+  const visibleLines = lines.slice(0, maxLines)
+  if (lines.length > maxLines && visibleLines.length) {
+    visibleLines[visibleLines.length - 1] = visibleLines[visibleLines.length - 1].slice(0, -1) + '…'
+  }
+
+  visibleLines.forEach((line, index) => {
+    ctx.fillText(line, x, y + index * lineHeight)
+  })
+
+  return y + visibleLines.length * lineHeight
+}
+
 // 生成运势分享卡片
 function generateFortuneCard(fortune, pet, callback) {
   const width = 375
@@ -134,90 +177,101 @@ function generateTarotCard(reading, pet, callback) {
 
   const ctx = wx.createCanvasContext('shareCanvas')
 
+  const petName = pet && pet.name ? pet.name : '毛孩子'
+  const themeName = reading.themeName || {
+    love: '关系能量',
+    career: '成长动能',
+    health: '身心状态',
+    fortune: '小鱼干运',
+    overall: '今日总运'
+  }[reading.theme] || '今日总运'
+
   // 背景
   const gradient = ctx.createLinearGradient(0, 0, width, height)
-  gradient.addColorStop(0, '#1a1a2e')
-  gradient.addColorStop(1, '#16213e')
+  gradient.addColorStop(0, '#0b0912')
+  gradient.addColorStop(0.56, '#17111c')
+  gradient.addColorStop(1, '#09080f')
   ctx.setFillStyle(gradient)
   ctx.fillRect(0, 0, width, height)
 
-  // 标题
-  ctx.setFillStyle('#ffd700')
-  ctx.setFontSize(28)
-  ctx.setTextAlign('center')
-  ctx.fillText('✨ 猫咪塔罗 ✨', width / 2, 50)
+  ctx.setFillStyle('rgba(227,180,93,0.16)')
+  ctx.beginPath()
+  ctx.arc(310, 78, 112, 0, Math.PI * 2)
+  ctx.fill()
 
-  // 主题
-  ctx.setFillStyle('rgba(255,255,255,0.7)')
-  ctx.setFontSize(16)
-  const themeNames = {
-    'love': '感情运势', 'career': '事业运势', 'health': '健康运势',
-    'fortune': '财运', 'overall': '今日总运'
-  }
-  ctx.fillText(themeNames[reading.theme] || '综合运势', width / 2, 85)
+  ctx.setFillStyle('rgba(111,189,169,0.12)')
+  ctx.beginPath()
+  ctx.arc(54, 540, 90, 0, Math.PI * 2)
+  ctx.fill()
+
+  // 标题区
+  ctx.setFillStyle('#e3b45d')
+  ctx.setFontSize(14)
+  ctx.setTextAlign('center')
+  ctx.fillText('卜可思议 · 宠物塔罗', width / 2, 34)
+
+  ctx.setFillStyle('#fff7df')
+  ctx.setFontSize(24)
+  ctx.fillText(`${petName}的三牌阵`, width / 2, 66)
+
+  ctx.setFillStyle('rgba(255,250,238,0.66)')
+  ctx.setFontSize(13)
+  ctx.fillText(themeName, width / 2, 92)
+  ctx.setTextAlign('left')
+  drawWrappedText(ctx, reading.question || '今天该怎样陪它最好？', width / 2 - 130, 118, 260, 18, 2, 13)
 
   // 三张牌
-  const cardWidth = 90
-  const cardHeight = 140
-  const cardY = 120
-  const positions = ['过去', '现在', '未来']
+  const cardWidth = 86
+  const cardHeight = 134
+  const cardY = 170
 
   reading.cards.forEach((card, i) => {
-    const cardX = width / 2 - (cardWidth * 1.5) + i * (cardWidth + 15)
+    const cardX = width / 2 - (cardWidth * 1.5) - 12 + i * (cardWidth + 18)
 
-    // 牌背面
-    ctx.setFillStyle('rgba(102, 126, 234, 0.5)')
-    drawRoundedRect(ctx, cardX, cardY, cardWidth, cardHeight, 10)
+    ctx.setTextAlign('center')
+    ctx.setFillStyle('#fff3d0')
+    drawRoundedRect(ctx, cardX, cardY, cardWidth, cardHeight, 12)
 
-    // 牌内容
-    ctx.setFillStyle('#ffd700')
-    ctx.setFontSize(40)
-    ctx.fillText(card.emoji, cardX + cardWidth / 2, cardY + 55)
+    ctx.setFillStyle('#21151b')
+    ctx.setFontSize(34)
+    ctx.fillText(card.emoji, cardX + cardWidth / 2, cardY + 46)
 
-    ctx.setFillStyle('#fff')
+    ctx.setFillStyle('#21151b')
     ctx.setFontSize(14)
-    ctx.fillText(card.card_name, cardX + cardWidth / 2, cardY + 90)
+    ctx.fillText(card.card_name, cardX + cardWidth / 2, cardY + 78)
 
-    // 位置标签
-    ctx.setFillStyle('rgba(255,255,255,0.5)')
+    ctx.setFillStyle('rgba(33,21,27,0.58)')
     ctx.setFontSize(12)
-    ctx.fillText(positions[i], cardX + cardWidth / 2, cardY + 115)
+    ctx.fillText(card.orientationText || '', cardX + cardWidth / 2, cardY + 102)
 
-    // 牌连接线
-    if (i < 2) {
-      ctx.setStrokeStyle('rgba(255,215,0,0.3)')
-      ctx.setLineWidth(1)
-      ctx.beginPath()
-      ctx.moveTo(cardX + cardWidth, cardY + cardHeight / 2)
-      ctx.lineTo(cardX + cardWidth + 15, cardY + cardHeight / 2)
-      ctx.stroke()
-    }
+    ctx.setFillStyle('rgba(255,250,238,0.58)')
+    ctx.fillText(card.position || ['问题', '阻碍', '建议'][i], cardX + cardWidth / 2, cardY + cardHeight + 22)
   })
 
-  // AI解读标题
-  ctx.setFillStyle('#ffd700')
-  ctx.setFontSize(16)
-  ctx.fillText('运势解读', width / 2, 300)
+  // 解读摘要
+  ctx.setFillStyle('rgba(255,250,238,0.07)')
+  drawRoundedRect(ctx, 26, 340, width - 52, 156, 18)
 
-  // 解读内容
-  ctx.setFillStyle('rgba(255,255,255,0.9)')
+  ctx.setFillStyle('#e3b45d')
   ctx.setFontSize(14)
-  ctx.setTextAlign('left')
+  ctx.fillText('综合牌意', width / 2, 366)
 
-  const lines = reading.ai_interpretation.split('\n')
-  let lineY = 330
-  lines.forEach(line => {
-    if (line.trim()) {
-      ctx.fillText(line, 30, lineY)
-      lineY += 24
-    }
-  })
+  ctx.setFillStyle('rgba(255,250,238,0.88)')
+  ctx.setFontSize(13)
+  ctx.setTextAlign('left')
+  drawWrappedText(ctx, reading.summary || reading.ai_interpretation, 44, 394, width - 88, 20, 4, 13)
+
+  ctx.setFillStyle('rgba(111,189,169,0.16)')
+  drawRoundedRect(ctx, 26, 512, width - 52, 42, 21)
+  ctx.setFillStyle('#9be1cc')
+  ctx.setFontSize(12)
+  ctx.setTextAlign('center')
+  ctx.fillText((reading.keeperNote || '今天给它一个稳定的小回应。').slice(0, 28), width / 2, 538)
 
   // 底部
-  ctx.setTextAlign('center')
-  ctx.setFillStyle('rgba(255,255,255,0.5)')
+  ctx.setFillStyle('rgba(255,250,238,0.46)')
   ctx.setFontSize(12)
-  ctx.fillText('宠物智能助手', width / 2, height - 30)
+  ctx.fillText('解读它的不可思议，懂它的每一个小心思', width / 2, height - 24)
 
   ctx.draw(true, () => {
     wx.canvasToTempFilePath({

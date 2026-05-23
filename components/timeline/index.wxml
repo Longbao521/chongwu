@@ -1,0 +1,39 @@
+<view class="timeline-wrapper">
+  <view class="timeline-inner">
+    <view class="date-nav">
+      <text class="nav-arrow" bindtap="onPrevMonth">‹</text>
+      <text class="current-month">{{currentYear}}年{{currentMonth}}月</text>
+      <text class="nav-arrow" bindtap="onNextMonth">›</text>
+    </view>
+    <view class="weekday-row">
+      <text wx:for="{{weekdays}}" wx:key="index" class="weekday">{{item}}</text>
+    </view>
+    <view class="day-row" wx:for="{{dayRows}}" wx:key="index">
+      <view wx:for="{{item}}" wx:key="day" class="day-cell {{today === item.date ? 'today' : ''}} {{item.hasEvent ? 'has-event' : ''}} {{item.isEmpty ? 'empty' : ''}}" bindtap="onDayTap" data-date="{{item.date}}">
+        <text wx:if="{{!item.isEmpty}}" class="day-text">{{item.day}}</text>
+        <view wx:if="{{item.hasEvent && !item.isEmpty}}" class="event-dot"></view>
+      </view>
+    </view>
+  </view>
+  <view class="events-section" wx:if="{{selectedDate}}">
+    <view class="events-header">
+      <text class="events-date">{{selectedDateShow}}</text>
+      <text class="events-count">{{events.length}}条记录</text>
+    </view>
+    <view class="events-list">
+      <view wx:for="{{events}}" wx:key="id" class="event-item">
+        <view class="event-icon-wrap event-icon-diary">
+          <text class="event-icon">📖</text>
+        </view>
+        <view class="event-content">
+          <text class="event-title">{{item.title}}</text>
+          <text class="event-desc">{{item.description}}</text>
+        </view>
+        <text class="event-time">{{item.time}}</text>
+      </view>
+      <view wx:if="{{events.length === 0}}" class="empty-events">
+        <text>暂无记录</text>
+      </view>
+    </view>
+  </view>
+</view>

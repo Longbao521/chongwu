@@ -15,29 +15,35 @@ const LUCKY_COLORS = [
 ]
 
 function generateMockFortune(pet) {
+  const petName = (pet && pet.name) || '喵星人'
   const mood = MOODS[Math.floor(Math.random() * MOODS.length)]
-  const keywords = KEYWORDS_POOL.slice(0, 2 + Math.floor(Math.random() * 2))
+  const keywords = []
+  const shuffled = [...KEYWORDS_POOL].sort(() => Math.random() - 0.5)
+  keywords.push(shuffled[0], shuffled[1], shuffled[2] || shuffled[0])
   const luckyColor = LUCKY_COLORS[Math.floor(Math.random() * LUCKY_COLORS.length)]
   const luckyNumber = Math.floor(Math.random() * 9) + 1
   const luckyItem = LUCKY_ITEMS[Math.floor(Math.random() * LUCKY_ITEMS.length)]
+  const star_rating = Math.floor(Math.random() * 3) + 3 // 3-5星
 
-  const fortuneTexts = [
-    `今日${pet.name}心情愉悦，与主人的互动将更加默契！`,
-    `猫咪今日状态不错，适合增进感情，一起玩耍吧～`,
-    `${pet.name}今天活力满满，记得多陪它互动哦！`,
-    `今日运势上吉，猫咪和主人都将有美好的体验！`
+  // 生成详细运势描述（150字）
+  const fortuneTemplates = [
+    `今日${petName}的整体运势相当不错！喵星指数达到${star_rating}星，展现出${mood}的状态。${keywords.join('、')}将成为今日的幸运关键词。幸运色${luckyColor.name}（${luckyColor.value}）能为你带来好运，建议随身携带或设置为今日主题色。幸运数字${luckyNumber}在今天的各种决策中都能给你启示。别忘了给${petName}准备${luckyItem}，这会让它心情大好，增进你们之间的感情哦！`,
+    `${petName}今日呈现出独特的能量场，整体运势平稳上扬。喵星指数${star_rating}星，今日关键词${keywords.join('、')}。${petName}表现出${mood}的一面，与主人的互动将达到最佳状态。幸运色${luckyColor.name}和幸运数字${luckyNumber}的组合，是今日开运的关键。${luckyItem}将是今日的幸运物，建议放置在${petName}经常活动的地方，能带来意想不到的好运哦～`,
+    `今日运势星空中，${petName}散发着迷人的光芒！整体运势评价为${star_rating}星，${mood}的它将度过愉快的一天。幸运能量集中在${keywords.join('、')}三个方面。${luckyColor.name}（色值${luckyColor.value}）是今日开运色，幸运数字${luckyItem}则代表着今日的机遇。建议今日多关注${petName}的情绪变化，给予它足够的关爱，幸运女神将会眷顾你们！`
   ]
+
+  const fortune_text = fortuneTemplates[Math.floor(Math.random() * fortuneTemplates.length)]
 
   return {
     pet_id: pet.id,
     date: storage.formatDate(new Date()),
     mood,
-    star_rating: Math.floor(Math.random() * 3) + 3, // 3-5星
+    star_rating,
     keywords,
     lucky_color: luckyColor,
     lucky_number: luckyNumber,
     lucky_item: luckyItem,
-    fortune_text: fortuneTexts[Math.floor(Math.random() * fortuneTexts.length)],
+    fortune_text,
     refresh_count: 0
   }
 }
@@ -48,11 +54,21 @@ Page({
     fortune: null,
     fortuneLoading: false,
     hasMultiplePets: false,
-    cardsAnimated: false
+    cardsAnimated: false,
+    currentDate: ''
   },
 
   onLoad() {
+    this.setCurrentDate()
     this.loadData()
+  },
+
+  setCurrentDate() {
+    const now = new Date()
+    const month = now.toLocaleDateString('zh-CN', { month: 'long' })
+    const day = now.getDate()
+    const weekday = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][now.getDay()]
+    this.setData({ currentDate: `${month}${day}日 · ${weekday}` })
   },
 
   onShow() {
@@ -86,7 +102,8 @@ Page({
       this.setData({
         petInfo,
         fortune,
-        hasMultiplePets: pets.length > 1
+        hasMultiplePets: pets.length > 1,
+        currentPetId: pet.id
       })
 
       // 如果没有运势，生成一个
@@ -170,6 +187,12 @@ Page({
   onTestTap() {
     wx.navigateTo({
       url: '/pages/tests/tests'
+    })
+  },
+
+  onSettingsTap() {
+    wx.navigateTo({
+      url: '/pages/settings/settings'
     })
   },
 

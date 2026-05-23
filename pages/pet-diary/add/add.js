@@ -7,23 +7,114 @@ const MOOD_LABELS = {
   '😊': '开心', '😌': '平静', '😴': '慵懒', '😼': '调皮', '😾': '生气', '🥺': '委屈'
 }
 
-const SUMMARIES = [
-  '今天是小家伙状态很好的一天，和主人的互动非常愉快！',
-  '整体来看今天比较平静，猫咪享受了悠闲的时光。',
-  '今天有些特别的事情发生，值得记录下来哦～',
-  '猫咪今天活力十足，是充满正能量的一天！'
-]
+// 基于内容的AI摘要生成
+function generateDiarySummary(content, mood, moodLabel, dietTags, activityTags, pet) {
+  const petName = (pet && pet.name) || '猫咪'
+  const summaries = []
 
-const MILESTONES = [
-  '心情愉悦', '活力满满', '安静享受', '调皮捣蛋', '特别粘人', '独自探索'
-]
+  // 根据心情生成
+  if (mood === '😊') {
+    summaries.push(`${petName}今天心情很好！`)
+    if (activityTags.includes('运动多')) {
+      summaries.push('看来精力充沛，玩得很开心！')
+    } else if (activityTags.includes('宅家')) {
+      summaries.push('安静享受着与主人的温馨时光。')
+    }
+  } else if (mood === '😌') {
+    summaries.push(`${petName}今天状态平静，`)
+    if (dietTags.includes('食欲好')) {
+      summaries.push('食欲也不错，是个舒适的一天。')
+    } else {
+      summaries.push('享受着悠闲的节奏。')
+    }
+  } else if (mood === '😴') {
+    summaries.push(`${petName}今天比较慵懒，`)
+    if (dietTags.includes('食欲差')) {
+      summaries.push('可能有些犯困，食欲一般。')
+    } else {
+      summaries.push('充分休息中。')
+    }
+  } else if (mood === '😼') {
+    summaries.push(`调皮的${petName}今天也很活跃！`)
+    if (content.includes('跑') || content.includes('跳')) {
+      summaries.push('在家里跑来跑去，探索欲望很强。')
+    } else {
+      summaries.push('各种小动作让主人忍俊不禁。')
+    }
+  } else if (mood === '😾') {
+    summaries.push(`${petName}今天心情一般，`)
+    if (dietTags.includes('挑食')) {
+      summaries.push('对食物比较挑剔。')
+    } else {
+      summaries.push('可能需要更多的关注和安慰。')
+    }
+  } else if (mood === '🥺') {
+    summaries.push(`${petName}今天有些委屈巴巴的，`)
+    if (activityTags.includes('宅家')) {
+      summaries.push('可能是因为整天待在家里有点无聊。')
+    } else {
+      summaries.push('希望得到更多的宠爱～')
+    }
+  }
+
+  // 根据饮食补充
+  if (dietTags.includes('食欲好') && mood !== '😴') {
+    summaries.push('食欲大开，是个好兆头！')
+  } else if (dietTags.includes('食欲差')) {
+    summaries.push('建议观察一下是否有身体不适。')
+  } else if (dietTags.includes('挑食')) {
+    summaries.push('小挑食鬼上线了~')
+  }
+
+  return summaries.join('').substring(0, 60) || '今日也是陪伴的一天～'
+}
+
+// 生成里程碑标签
+function generateMilestone(content, mood, dietTags) {
+  const milestones = []
+
+  if (content.includes('第一次') || content.includes('首次')) {
+    milestones.push('🏆 里程碑时刻')
+  }
+  if (content.includes('客人') || content.includes('朋友')) {
+    milestones.push('🎭 社交达人')
+  }
+  if (content.includes('新玩具') || content.includes('买')) {
+    milestones.push('🎁 开新礼物')
+  }
+  if (mood === '😼' && Math.random() > 0.5) {
+    milestones.push('😸 调皮捣蛋')
+  }
+  if (mood === '😊' && dietTags.includes('食欲好')) {
+    milestones.push('🍽️ 胃口大开')
+  }
+  if (content.includes('睡觉') || content.includes('睡')) {
+    milestones.push('😴 慵懒时光')
+  }
+  if (content.includes('跑') || content.includes('跳')) {
+    milestones.push('⚡ 活力满满')
+  }
+
+  if (milestones.length === 0) {
+    milestones.push('💝 温馨日常')
+  }
+
+  return milestones[0]
+}
 
 Page({
   data: {
     content: '',
     mood: '',
     moodLabel: '',
-    moodEmojis: MOODS
+    moodEmojis: MOODS,
+    dietTags: [],
+    activityTags: [],
+    photos: [],
+    aiSummary: '',
+    aiMilestone: '',
+    editing: false,
+    diaryId: null
   },
 
   onLoad(options) {
@@ -118,30 +209,35 @@ Page({
       return
     }
 
-    // 生成Mock AI摘要
-    const aiSummary = SUMMARIES[Math.floor(Math.random() * SUMMARIES.length)]
-    const aiMilestone = MILESTONES[Math.floor(Math.random() * MILESTONES.length)]
+    wx.showLoading({ title: 'AI分析中...' })
 
-    const diaryData = {
-      pet_id: pet.id,
-      content,
-      mood: mood + ' ' + moodLabel,
-      diet_tags: dietTags,
-      activity_tags: activityTags,
-      photos,
-      ai_summary: aiSummary,
-      ai_milestone: aiMilestone
-    }
-
-    if (editing && diaryId) {
-      storage.updateDiary(diaryId, diaryData)
-    } else {
-      storage.addDiary(diaryData)
-    }
-
-    wx.showToast({ title: '保存成功', icon: 'success' })
+    // 模拟AI生成摘要（实际接入时替换为真实API调用）
     setTimeout(() => {
-      wx.navigateBack()
+      const aiSummary = generateDiarySummary(content, mood, moodLabel, dietTags, activityTags, pet)
+      const aiMilestone = generateMilestone(content, mood, dietTags)
+
+      const diaryData = {
+        pet_id: pet.id,
+        content,
+        mood: mood + ' ' + moodLabel,
+        diet_tags: dietTags,
+        activity_tags: activityTags,
+        photos,
+        ai_summary: aiSummary,
+        ai_milestone: aiMilestone
+      }
+
+      if (editing && diaryId) {
+        storage.updateDiary(diaryId, diaryData)
+      } else {
+        storage.addDiary(diaryData)
+      }
+
+      wx.hideLoading()
+      wx.showToast({ title: '保存成功', icon: 'success' })
+      setTimeout(() => {
+        wx.navigateBack()
+      }, 1500)
     }, 1500)
   },
 

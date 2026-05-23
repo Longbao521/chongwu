@@ -1,4 +1,29 @@
 /**app.wxss**/
+/* ==================== CSS变量 ==================== */
+page {
+  min-height: 100vh;
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 48rpx;
+  --space-xxl: 64rpx;
+
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+
+  --shadow-card: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+  --shadow-elevated: 0 12rpx 40rpx rgba(102, 126, 234, 0.15);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.3s;
+  --duration-normal: 0.5s;
+  --duration-slow: 0.6s;
+
+  background: linear-gradient(180deg, #F5F6FA 0%, #EEF0F8 50%, #F5F6FA 100%);
+}
+
 .container {
   height: 100%;
   display: flex;
@@ -7,4 +32,97 @@
   justify-content: space-between;
   padding: 200rpx 0;
   box-sizing: border-box;
-} 
+}
+
+/* ==================== 通用样式 ==================== */
+/* 通用卡片样式 */
+.card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+/* 文字色系 */
+.text-primary { color: #333333; }
+.text-secondary { color: #666666; }
+.text-muted { color: #999999; }
+
+/* 收支柱样式 */
+.income { color: #FF6B6B; }
+.expense { color: #4ECDC4; }
+
+/* ==================== 全局动画关键帧 ==================== */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 120rpx;
+    opacity: 1;
+  }
+}
+
+@keyframes fabEnter {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+

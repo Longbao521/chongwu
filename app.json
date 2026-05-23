@@ -17,9 +17,9 @@
   ],
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#667eea",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "white",
+    "selectedColor": "#FFD93D",
+    "backgroundColor": "#1A1A2E",
+    "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/index/index",
@@ -36,9 +36,9 @@
     ]
   },
   "window": {
-    "navigationBarTextStyle": "black",
+    "navigationBarTextStyle": "white",
     "navigationBarTitleText": "宠物智能助手",
-    "navigationBarBackgroundColor": "#fff8f0"
+    "navigationBarBackgroundColor": "#1A1A2E"
   },
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",

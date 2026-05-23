@@ -1,7 +1,8 @@
-/* index.wxss */
+/* index.wxss - 首页全面优化 */
+/* ==================== 页面基础 ==================== */
 page {
   min-height: 100vh;
-  background: #fef9f5;
+  background: linear-gradient(180deg, #F5F6FA 0%, #EEF0F8 50%, #F5F6FA 100%);
 }
 
 .scrollarea {
@@ -9,31 +10,55 @@ page {
   overflow-y: hidden;
 }
 
-/* 欢迎区 - 带有轻微渐变 */
+/* ==================== 欢迎区 - 重构 ==================== */
 .welcome-section {
-  padding: 56rpx 40rpx 40rpx;
+  padding: 48rpx 40rpx 40rpx;
   position: relative;
 }
 
-.welcome-greeting {
-  font-size: 56rpx;
-  font-weight: 700;
-  color: #1a1a1a;
-  display: block;
-  margin-bottom: 12rpx;
-  letter-spacing: -1.5rpx;
+/* 金色装饰线 */
+.welcome-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 40rpx;
+  width: 120rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #FFD93D 0%, #FF9500 100%);
+  border-radius: 3rpx;
+  animation: expandWidth 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  width: 0;
   opacity: 0;
-  transform: translateY(20rpx);
+}
+
+.welcome-greeting {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  letter-spacing: -1.5rpx;
+  display: block;
+  margin-bottom: 8rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
   animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-date {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 8rpx;
+  opacity: 0;
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
 }
 
 .welcome-subtitle {
   font-size: 28rpx;
-  color: #8c8c8c;
-  font-weight: 400;
+  color: #667eea;
+  font-weight: 500;
   opacity: 0;
-  transform: translateY(20rpx);
-  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
 }
 
 /* 多猫切换提示 */
@@ -46,19 +71,18 @@ page {
   animation: fadeIn 0.4s ease 0.2s forwards;
 }
 
-/* 功能区标题 */
+/* ==================== 功能区标题 ==================== */
 .section-header {
-  padding: 0 40rpx;
-  margin-bottom: 32rpx;
+  padding: 32rpx 32rpx 16rpx;
   opacity: 0;
   transform: translateY(20rpx);
-  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
 }
 
 .section-title {
   font-size: 36rpx;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #1A1A2E;
   display: block;
   margin-bottom: 8rpx;
   letter-spacing: -0.5rpx;
@@ -66,161 +90,94 @@ page {
 
 .section-subtitle {
   font-size: 24rpx;
-  color: #b3b3b3;
+  color: #8C8C8C;
   font-weight: 400;
 }
 
-/* 功能卡片网格 */
+/* ==================== 功能卡片网格 - 2x2布局 ==================== */
 .feature-grid {
   padding: 0 32rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 24rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
 }
 
-/* 卡片进入动画 - 交错延迟 */
 .feature-card {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   background: #ffffff;
-  border-radius: 32rpx;
-  padding: 36rpx;
+  border-radius: 28rpx;
+  padding: 28rpx 24rpx;
   box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
   overflow: hidden;
   opacity: 0;
-  transform: translateY(30rpx);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.feature-card.animate-in {
-  animation: cardEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* 卡片光泽效果 */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, transparent 100%);
+  pointer-events: none;
+  border-radius: 28rpx 28rpx 0 0;
 }
 
-.feature-card:nth-child(1).animate-in { animation-delay: 0.2s; }
-.feature-card:nth-child(2).animate-in { animation-delay: 0.3s; }
-.feature-card:nth-child(3).animate-in { animation-delay: 0.4s; }
-.feature-card:nth-child(4).animate-in { animation-delay: 0.5s; }
+.feature-card.animate-in:nth-child(1) { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards; }
+.feature-card.animate-in:nth-child(2) { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards; }
+.feature-card.animate-in:nth-child(3) { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards; }
+.feature-card.animate-in:nth-child(4) { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards; }
 
-/* 卡片点击效果 */
 .feature-card:active {
   transform: scale(0.97);
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
 }
 
-/* 卡片悬停效果 - 仅支持hover的设备 */
-@media (hover:hover) {
-  .feature-card:hover {
-    transform: translateY(-4rpx);
-    box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.1);
-  }
-}
-
-/* 图标包装 */
+/* 图标包装 - 统一品牌渐变 */
 .card-icon-wrap {
-  width: 112rpx;
-  height: 112rpx;
-  border-radius: 28rpx;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 28rpx;
-  position: relative;
-  overflow: hidden;
-}
-
-.card-icon-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-@media (hover:hover) {
-  .feature-card:hover .card-icon-wrap::before {
-    opacity: 1;
-  }
-}
-
-/* 各卡片图标背景 */
-.tarot-card .card-icon-wrap {
-  background: linear-gradient(135deg, #f3e5f5 0%, #e8d5f0 100%);
-}
-.tarot-card .card-icon-wrap::before {
-  background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(233, 30, 99, 0.1) 100%);
-}
-
-.diary-card .card-icon-wrap {
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-}
-.diary-card .card-icon-wrap::before {
-  background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(30, 136, 229, 0.1) 100%);
-}
-
-.test-card .card-icon-wrap {
-  background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
-}
-.test-card .card-icon-wrap::before {
-  background: linear-gradient(135deg, rgba(255, 160, 0, 0.1) 0%, rgba(245, 124, 0, 0.1) 100%);
-}
-
-.profile-card .card-icon-wrap {
-  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-}
-.profile-card .card-icon-wrap::before {
-  background: linear-gradient(135deg, rgba(56, 142, 60, 0.1) 0%, rgba(27, 94, 32, 0.1) 100%);
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.25);
 }
 
 .card-icon {
-  font-size: 56rpx;
-  position: relative;
-  z-index: 1;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (hover:hover) {
-  .feature-card:hover .card-icon {
-    transform: scale(1.1);
-  }
-}
-
-/* 卡片内容 */
-.card-content {
-  flex: 1;
+  font-size: 44rpx;
 }
 
 .card-title {
-  font-size: 34rpx;
+  font-size: 30rpx;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #1A1A2E;
   display: block;
-  margin-bottom: 8rpx;
+  margin-bottom: 4rpx;
   letter-spacing: -0.3rpx;
 }
 
 .card-desc {
-  font-size: 25rpx;
-  color: #8c8c8c;
+  font-size: 24rpx;
+  color: #8C8C8C;
   font-weight: 400;
+  flex: 1;
 }
 
 /* 卡片箭头 */
 .card-arrow {
-  font-size: 44rpx;
+  font-size: 40rpx;
   color: #d9d9d9;
-  margin-left: 16rpx;
   font-weight: 300;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               color 0.3s ease;
-}
-
-@media (hover:hover) {
-  .feature-card:hover .card-arrow {
-    transform: translateX(6rpx);
-    color: #667eea;
-  }
 }
 
 /* 卡片装饰角 */
@@ -228,44 +185,39 @@ page {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 160rpx;
-  height: 160rpx;
-  border-radius: 80rpx 0 32rpx 0;
-  opacity: 0.4;
-  transition: opacity 0.3s ease;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 48rpx 0 28rpx 0;
+  opacity: 0.15;
 }
 
-@media (hover:hover) {
-  .feature-card:hover .card-decoration {
-    opacity: 0.6;
-  }
+.tarot-deco { background: linear-gradient(135deg, transparent 30%, #667eea 100%); }
+.diary-deco { background: linear-gradient(135deg, transparent 30%, #764ba2 100%); }
+.test-deco { background: linear-gradient(135deg, transparent 30%, #667eea 100%); }
+.settings-deco { background: linear-gradient(135deg, transparent 30%, #764ba2 100%); }
+
+/* ==================== 运势卡片容器 ==================== */
+.fortune-card-wrapper {
+  margin: 0 32rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30rpx);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  box-shadow:
+    0 12rpx 40rpx rgba(102, 126, 234, 0.25),
+    0 4rpx 16rpx rgba(0, 0, 0, 0.15);
 }
 
-.tarot-deco {
-  background: linear-gradient(135deg, transparent 30%, rgba(156, 39, 176, 0.2) 100%);
-}
-
-.diary-deco {
-  background: linear-gradient(135deg, transparent 30%, rgba(33, 150, 243, 0.2) 100%);
-}
-
-.test-deco {
-  background: linear-gradient(135deg, transparent 30%, rgba(255, 160, 0, 0.2) 100%);
-}
-
-.profile-deco {
-  background: linear-gradient(135deg, transparent 30%, rgba(56, 142, 60, 0.2) 100%);
-}
-
-/* 底部提示 */
+/* ==================== 底部提示 ==================== */
 .footer-tips {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 56rpx 0 40rpx;
+  padding: 32rpx 0 24rpx;
   gap: 12rpx;
   opacity: 0;
-  animation: fadeIn 0.4s ease 0.6s forwards;
+  animation: fadeIn 0.4s ease 0.7s forwards;
 }
 
 .tip-icon {
@@ -278,19 +230,19 @@ page {
   font-weight: 400;
 }
 
-/* 悬浮问答助手按钮 */
+/* ==================== 悬浮问答助手按钮 - 品牌色修复 ==================== */
 .floating-chat {
   position: fixed;
-  right: 36rpx;
+  right: 32rpx;
   bottom: 200rpx;
   width: 112rpx;
   height: 112rpx;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 32rpx rgba(245, 158, 11, 0.35);
+  box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.35);
   z-index: 100;
   opacity: 0;
   transform: scale(0);
@@ -302,7 +254,7 @@ page {
   position: absolute;
   inset: -4rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   opacity: 0;
   z-index: -1;
   animation: pulse 2s ease-out infinite;
@@ -316,65 +268,17 @@ page {
   font-size: 52rpx;
 }
 
-/* 关键帧动画 */
-@keyframes slideUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ==================== 时间线容器样式 ==================== */
+.timeline-wrapper {
+  margin: 16rpx 32rpx;
+  padding: 16rpx 20rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
 }
 
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes cardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(30rpx);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fabEnter {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(1.5);
-    opacity: 0;
-  }
-}
-
-/* 减少动画偏好 */
-@media (prefers-reduced-motion: reduce) {
-  .welcome-greeting,
-  .welcome-subtitle,
-  .cat-switcher-tip,
-  .section-header,
-  .feature-card,
-  .footer-tips,
-  .floating-chat,
-  .card-icon,
-  .card-arrow {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+.timeline-test {
+  display: none;
 }

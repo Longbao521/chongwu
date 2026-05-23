@@ -1,127 +1,199 @@
 <view class="tarot-page">
-  <!-- 标题区 -->
-  <view class="header">
-    <text class="title">猫咪塔罗</text>
-    <text class="subtitle">三牌阵占卜 · 过去 · 现在 · 未来</text>
+  <view class="page-aura"></view>
+
+  <view class="hero">
+    <view class="brand-row">
+      <text class="brand-mark">卜</text>
+      <text class="brand-kicker">卜可思议 · 宠物塔罗</text>
+    </view>
+    <text class="title">让毛孩子替你抽一组答案</text>
+    <text class="subtitle">三牌阵解读问题、阻碍和建议</text>
+
+    <view class="pet-orbit">
+      <view class="pet-avatar">
+        <image wx:if="{{petInfo && petInfo.avatar}}" src="{{petInfo.avatar}}" mode="aspectFill"></image>
+        <text wx:else>{{petInfo && petInfo.species === 'dog' ? '🐶' : '🐱'}}</text>
+      </view>
+      <view class="pet-copy">
+        <text class="pet-name">{{petInfo ? petInfo.name : '还没有宠物档案'}}</text>
+        <text class="pet-meta">{{petInfo ? (petInfo.breed || petInfo.speciesText) : '先用临时牌阵体验'}}</text>
+      </view>
+      <view class="count-pill">
+        <text>{{dailyRemain}}</text>
+        <text>次</text>
+      </view>
+    </view>
   </view>
 
-  <!-- 主题选择 -->
-  <view wx:if="{{step === 'theme'}}" class="theme-section">
-    <text class="section-label">选择占卜主题</text>
-    <view class="theme-chips">
+  <view wx:if="{{step === 'theme'}}" class="theme-section panel">
+    <view class="section-head">
+      <text class="section-label">选择想问的问题</text>
+      <text class="section-note">一期先提供引导问题，暂不开放自由输入</text>
+    </view>
+
+    <view class="question-list">
       <block wx:for="{{themes}}" wx:key="id">
         <view
-          class="theme-chip {{selectedTheme === item.id ? 'active' : ''}} {{themesAnimated ? 'animate-in' : ''}}"
+          class="question-card {{selectedTheme === item.id ? 'active' : ''}} {{themesAnimated ? 'animate-in' : ''}}"
           bindtap="onThemeSelect"
           data-theme="{{item.id}}"
         >
-          <text class="chip-icon">{{item.icon}}</text>
-          <text class="chip-text">{{item.name}}</text>
+          <view class="question-icon">{{item.icon}}</view>
+          <view class="question-copy">
+            <text class="question-name">{{item.name}}</text>
+            <text class="question-text">{{item.question}}</text>
+          </view>
+          <text class="question-status">{{selectedTheme === item.id ? '已选' : '选择'}}</text>
         </view>
       </block>
     </view>
-    <button
-      class="btn-start {{selectedTheme ? '' : 'disabled'}}"
-      bindtap="onStartDraw"
-    >开始抽牌</button>
+
+    <view class="ritual-preview">
+      <text class="preview-label">接下来</text>
+      <text class="preview-text">长按猫爪召唤牌阵，再为 {{petInfo ? petInfo.name : '毛孩子'}} 选出三张牌。</text>
+    </view>
+
+    <button class="btn-primary {{selectedTheme ? '' : 'disabled'}}" bindtap="onStartDraw">
+      把问题交给毛孩子
+    </button>
   </view>
 
-  <!-- 抽牌区 -->
   <view wx:if="{{step === 'draw'}}" class="draw-section">
-    <text class="section-label">选择一张卡牌</text>
+    <view class="question-strip">
+      <text class="strip-label">{{selectedThemeName}}</text>
+      <text class="strip-question">{{selectedQuestion}}</text>
+    </view>
 
-    <!-- 顶部卡槽 - 已选卡牌 -->
     <view class="selected-slots">
-      <view class="slot {{selectedCards.length > 0 ? 'filled' : ''}}" wx:for="{{3}}" wx:key="index">
-        <view wx:if="{{selectedCards[index]}}" class="slot-card">
-          <text class="slot-emoji">{{selectedCards[index].emoji}}</text>
-          <text class="slot-name">{{selectedCards[index].name}}</text>
+      <block wx:for="{{positions}}" wx:key="*this">
+        <view class="slot {{selectedCards[index] ? 'filled' : ''}}">
+          <text class="slot-position">{{item}}</text>
+          <view wx:if="{{selectedCards[index]}}" class="slot-card">
+            <text class="slot-emoji">{{selectedCards[index].emoji}}</text>
+            <text class="slot-name">{{selectedCards[index].name}}</text>
+            <text class="slot-orientation">{{selectedCards[index].orientationText}}</text>
+          </view>
+          <view wx:else class="slot-empty">
+            <text>等待抽取</text>
+          </view>
         </view>
-        <view wx:else class="slot-empty">
-          <text class="slot-placeholder">{{index === 0 ? '过去' : index === 1 ? '现在' : '未来'}}</text>
-        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{!ritualReady}}" class="ritual-stage panel" bindtap="onRitualTap">
+      <view class="paw-seal" bindlongpress="onRitualHold">
+        <text>🐾</text>
+      </view>
+      <text class="ritual-title">长按猫爪，听它把问题带进牌阵</text>
+      <text class="ritual-desc">保持一秒，牌背会亮起。这个动作是本次占卜的开始。</text>
+      <view class="sleeping-deck">
+        <view class="mini-card"></view>
+        <view class="mini-card"></view>
+        <view class="mini-card"></view>
       </view>
     </view>
 
-    <!-- 齿轮旋转区域 -->
-    <view class="gear-container">
-      <!-- 中央神秘光圈 -->
-      <view class="gear-center">
-        <text class="gear-center-icon">✧</text>
+    <view wx:else class="deck-stage">
+      <view class="gear-container">
+        <view class="gear-center">
+          <text class="gear-center-icon">✦</text>
+          <text class="gear-center-text">{{3 - selectedCards.length}}</text>
+        </view>
+
+        <view class="gear-wheel {{cardsAnimated ? 'spinning' : ''}}">
+          <block wx:for="{{cards}}" wx:key="index">
+            <view
+              class="gear-card {{item.floating ? 'floating' : ''}} {{item.selected ? 'selected' : ''}}"
+              style="--angle: {{item.index * 40}}deg"
+              bindtap="onCardTap"
+              data-index="{{index}}"
+            >
+              <view class="card-inner {{item.flipped ? 'flipped' : ''}}">
+                <view class="card-back">
+                  <text class="card-back-emoji">☾</text>
+                  <text class="card-back-text">触碰</text>
+                </view>
+                <view class="card-front">
+                  <text class="card-emoji">{{item.emoji}}</text>
+                  <text class="card-name">{{item.name}}</text>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
       </view>
 
-      <!-- 旋转齿轮 -->
-      <view class="gear-wheel {{cardsAnimated ? 'spinning' : ''}}">
-        <block wx:for="{{cards}}" wx:key="index">
-          <view
-            class="gear-card {{item.floating ? 'floating' : ''}} {{item.selected ? 'selected' : ''}}"
-            style="--angle: {{item.index * 40}}deg"
-            bindtap="onCardTap"
-            data-index="{{index}}"
-          >
-            <view class="card-inner {{item.flipped ? 'flipped' : ''}}">
-              <!-- 背面 -->
-              <view class="card-back">
-                <text class="card-back-emoji">🌙</text>
-                <text class="card-back-text">点击</text>
-              </view>
-              <!-- 正面 -->
-              <view class="card-front">
-                <text class="card-emoji">{{item.emoji}}</text>
-                <text class="card-name">{{item.name}}</text>
-              </view>
+      <text class="draw-hint">{{selectedCards.length < 3 ? '触碰牌背，选出三张答案' : '牌阵已完成，可以揭示解读'}}</text>
+      <button class="btn-reveal {{selectedCards.length === 3 ? '' : 'disabled'}}" bindtap="onReveal">
+        揭示毛孩子的答案
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{step === 'result'}}" class="result-section">
+    <view class="result-hero">
+      <text class="result-kicker">{{selectedThemeName}}</text>
+      <text class="result-title">{{selectedQuestion}}</text>
+    </view>
+
+    <view class="result-cards">
+      <block wx:for="{{selectedCards}}" wx:key="id">
+        <view class="result-card {{resultCardsAnimated ? 'animate-in' : ''}}">
+          <text class="result-card-position">{{item.position}}</text>
+          <view class="result-card-face">
+            <text class="result-emoji">{{item.emoji}}</text>
+            <text class="result-name">{{item.name}}</text>
+            <text class="result-orientation">{{item.orientationText}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{interpreting}}" class="interpreting panel">
+      <view class="typing-row">
+        <text class="typing-dot">·</text>
+        <text class="typing-dot">·</text>
+        <text class="typing-dot">·</text>
+      </view>
+      <text class="interpreting-text">猫语占卜师正在拆牌...</text>
+    </view>
+
+    <block wx:else>
+      <view class="summary-panel panel">
+        <text class="summary-label">综合牌意</text>
+        <text class="summary-text">{{readingSummary}}</text>
+      </view>
+
+      <view class="insight-list">
+        <block wx:for="{{cardInsights}}" wx:key="title">
+          <view class="insight-card">
+            <view class="insight-head">
+              <text class="insight-position">{{item.position}}</text>
+              <text class="insight-title">{{item.cardName}} · {{item.orientationText}}</text>
+            </view>
+            <text class="insight-text">{{item.text}}</text>
+            <view class="keyword-row">
+              <text wx:for="{{item.keywords}}" wx:for-item="kw" wx:key="*this" class="keyword">{{kw}}</text>
             </view>
           </view>
         </block>
       </view>
-    </view>
 
-    <!-- 提示 -->
-    <text class="draw-hint">触碰卡牌，选出你的命运</text>
+      <view class="keeper-note">
+        <text class="note-label">给铲屎官</text>
+        <text class="note-text">{{keeperNote}}</text>
+      </view>
 
-    <button
-      class="btn-reveal {{selectedCards.length === 3 ? '' : 'disabled'}}"
-      bindtap="onReveal"
-    >揭示命运</button>
-  </view>
+      <view class="advice-row">
+        <text wx:for="{{adviceChips}}" wx:key="*this" class="advice-chip">{{item}}</text>
+      </view>
 
-  <!-- 结果区 -->
-  <view wx:if="{{step === 'result'}}" class="result-section">
-    <text class="section-label">占卜结果</text>
-
-    <!-- 三牌阵展示 -->
-    <view class="result-cards">
-      <block wx:for="{{selectedCards}}" wx:key="index">
-        <view class="result-card {{resultCardsAnimated ? 'animate-in' : ''}}">
-          <view class="result-card-position">{{positions[index]}}</view>
-          <view class="result-card-content">
-            <text class="result-emoji">{{item.emoji}}</text>
-            <text class="result-name">{{item.name}}</text>
-          </view>
-        </view>
-      </block>
-    </view>
-
-    <!-- AI解读 -->
-    <view wx:if="{{interpreting}}" class="interpreting">
-      <text class="typing-dot">·</text>
-      <text class="typing-dot">·</text>
-      <text class="typing-dot">·</text>
-      <text class="interpreting-text">猫咪占卜师正在解读...</text>
-    </view>
-
-    <view wx:elif="{{interpretation}}" class="interpretation">
-      <text class="interp-title">✨ 运势解读</text>
-      <text class="interp-content">{{interpretation}}</text>
-    </view>
-
-    <!-- 操作按钮 -->
-    <view class="result-actions">
-      <button class="btn-share" bindtap="onShare">分享结果</button>
-      <button class="btn-again" bindtap="onAgain">再占一卦</button>
-    </view>
+      <view class="result-actions">
+        <button class="btn-share" bindtap="onShare">生成分享长图</button>
+        <button class="btn-again" bindtap="onAgain">再占一卦</button>
+      </view>
+    </block>
   </view>
 </view>
 
-<!-- 隐藏的Canvas用于生成分享卡片 -->
 <canvas canvas-id="shareCanvas" style="width:375px;height:600px;position:absolute;left:-9999px;top:-9999px;"></canvas>

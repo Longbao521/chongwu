@@ -1,10 +1,39 @@
 .fortune-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 24rpx;
-  padding: 40rpx 30rpx;
-  margin: 30rpx;
-  box-shadow: 0 8rpx 30rpx rgba(102, 126, 234, 0.3);
+  background: linear-gradient(145deg, #1A1A2E 0%, #2D1B4E 50%, #1A1A2E 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 36rpx;
+  margin: 32rpx;
+  box-shadow:
+    0 12rpx 40rpx rgba(102, 126, 234, 0.25),
+    0 4rpx 16rpx rgba(0, 0, 0, 0.15),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
   color: #fff;
+}
+
+/* 星空装饰 */
+.fortune-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2rpx 2rpx at 60rpx 80rpx, rgba(255, 215, 0, 0.25), transparent),
+    radial-gradient(1rpx 1rpx at 200rpx 150rpx, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1rpx 1rpx at 120rpx 200rpx, rgba(255, 215, 0, 0.15), transparent),
+    radial-gradient(2rpx 2rpx at 280rpx 100rpx, rgba(255, 215, 0, 0.2), transparent),
+    radial-gradient(1rpx 1rpx at 80rpx 250rpx, rgba(255, 255, 255, 0.15), transparent);
+  pointer-events: none;
+}
+
+/* 金色边框光效 */
+.fortune-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 32rpx;
+  border: 1rpx solid rgba(255, 215, 0, 0.2);
+  pointer-events: none;
 }
 
 .loading {
@@ -27,6 +56,8 @@
 .mood-section {
   text-align: center;
   margin-bottom: 30rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .mood-emoji {
@@ -36,12 +67,25 @@
 
 .mood-text {
   font-size: 32rpx;
-  opacity: 0.9;
+  font-weight: 600;
+  background: linear-gradient(135deg, #FFD93D 0%, #FF9500 50%, #FFD93D 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .star-section {
   text-align: center;
   margin-bottom: 30rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .stars {
@@ -70,9 +114,11 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 30rpx;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 16rpx;
   padding: 20rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .lucky-item {
@@ -99,7 +145,7 @@
   width: 32rpx;
   height: 32rpx;
   border-radius: 8rpx;
-  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
 }
 
 .keywords-section {
@@ -107,13 +153,16 @@
   justify-content: center;
   gap: 16rpx;
   margin-bottom: 30rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .keyword-tag {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
   padding: 10rpx 20rpx;
   border-radius: 30rpx;
   font-size: 26rpx;
+  border: 1rpx solid rgba(255, 215, 0, 0.2);
 }
 
 .fortune-text {
@@ -122,17 +171,21 @@
   line-height: 1.6;
   margin-bottom: 30rpx;
   font-style: italic;
+  position: relative;
+  z-index: 1;
 }
 
 .actions {
   display: flex;
   gap: 20rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .btn-refresh, .btn-share {
   flex: 1;
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1rpx solid rgba(255, 215, 0, 0.3);
   border-radius: 40rpx;
   color: #fff;
   font-size: 28rpx;
@@ -148,4 +201,6 @@
   padding: 60rpx 0;
   font-size: 28rpx;
   opacity: 0.7;
+  position: relative;
+  z-index: 1;
 }

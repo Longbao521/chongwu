@@ -5,11 +5,24 @@ Page({
   data: {
     pushEnabled: true,
     pushTime: '08:00',
-    darkMode: false
+    darkMode: false,
+    petName: ''
   },
 
   onLoad() {
     this.loadSettings()
+  },
+
+  onShow() {
+    this.loadPetInfo()
+  },
+
+  loadPetInfo() {
+    const app = getApp()
+    const pet = app.getCurrentPet()
+    if (pet) {
+      this.setData({ petName: pet.name })
+    }
   },
 
   loadSettings() {
@@ -55,6 +68,12 @@ Page({
     wx.showToast({
       title: darkMode ? '已开启深色模式' : '已关闭深色模式',
       icon: 'success'
+    })
+  },
+
+  onPetProfileTap() {
+    wx.navigateTo({
+      url: '/pages/pet-profile/pet-profile'
     })
   },
 

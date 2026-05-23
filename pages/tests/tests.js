@@ -2,10 +2,11 @@
 Page({
   data: {
     testTypes: {
-      pastlife: { name: '猫咪前世今生', questions: 8, desc: '揭秘猫咪的前世身份' },
-      fate: { name: '主人缘分指数', questions: 6, desc: '测算你们的缘分分数' },
-      hidden: { name: '猫咪隐藏性格', questions: 10, desc: '发现不为人知的一面' },
-      weekly: { name: '本周测试主题', questions: 5, desc: '每周一更新' }
+      pastlife: { name: '猫咪前世今生', questions: 8, desc: '揭秘猫咪的前世身份', emoji: '🌟' },
+      fate: { name: '主人缘分指数', questions: 6, desc: '测算你们的缘分分数', emoji: '💕' },
+      hidden: { name: '猫咪隐藏性格', questions: 10, desc: '发现不为人知的一面', emoji: '🔮' },
+      weekly: { name: '本周限定测试', questions: 5, desc: '每周一更新', emoji: '📅' },
+      holiday: { name: '节日特别测试', questions: 5, desc: '节日限定主题', emoji: '🎉' }
     }
   },
 

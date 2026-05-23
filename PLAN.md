@@ -1,126 +1,83 @@
-# 宠物智能助手 · 实现计划
+# 卜可思议 v1 — 开发计划
 
-## 架构
+> **目标**：2026年5月31日前完成小程序 MVP 并提交审核
 
-```
-微信小程序（前端）
-    ↓ wx.login() + openid
-后端服务（Node.js/Express）
-    ↓ 调用
-DeepSeek API（文字生成）
-    ↓
-本地存储（宠物数据/日记/MBTI结果）
-    ↓ 模板合成
-塔罗卡片图（预置模板 + 宠物照 + AI文字）
-```
+## 产品定位
+
+AI赋能的猫咪主题玄学社交娱乐平台。以用户的猫咪为情感纽带，通过AI个性化生成每日运势、塔罗解读、性格分析等内容。
 
 ## 页面结构
 
-| 页面路径 | 功能 |
-|----------|------|
-| `pages/index/index` | 首页：宠物卡片入口 |
-| `pages/pet-profile/pet-profile` | 宠物档案：录入/编辑宠物信息 |
-| `pages/pet-mbti/pet-mbti` | MBTI问卷 + 结果展示 |
-| `pages/pet-diary/pet-diary` | 日记列表 + AI摘要 |
-| `pages/pet-diary/add/add` | 新增日记 |
-| `pages/pet-tarot/pet-tarot` | 塔罗牌选择 + 结果展示 |
-
-## 后端接口
-
-| 接口 | 方法 | 功能 |
+| 页面 | 功能 | 状态 |
 |------|------|------|
-| `/api/login` | POST | 微信code换session |
-| `/api/pets` | GET/POST | 获取/创建宠物档案 |
-| `/api/pets/:id` | PUT/DELETE | 更新/删除宠物 |
-| `/api/pets/:id/mbti` | POST | 提交MBTI问卷，调用DeepSeek分析 |
-| `/api/pets/:id/mbti` | GET | 获取MBTI结果 |
-| `/api/pets/:id/diaries` | GET/POST | 获取/创建日记 |
-| `/api/diaries/:id/summary` | GET | AI生成摘要/里程碑 |
-| `/api/tarot/cast` | POST | 塔罗占卜：AI生成解读 |
-| `/api/tarot/generate-card` | POST | 生成塔罗卡片图（模板合成） |
-| `/api/upload` | POST | 上传宠物图片 |
+| `pages/index/index` | 首页：运势卡片、功能入口 | ✅ |
+| `pages/tarot/tarot` | 塔罗占卜：三牌阵+AI解读 | ✅ 完善中 |
+| `pages/pet-diary/pet-diary` | 日记列表+新增 | ✅ |
+| `pages/pet-mbti/pet-mbti` | 猫咪测试/MBTI | ✅ |
+| `pages/pet-profile/pet-profile` | 多猫管理 | ✅ |
+| `pages/chat/chat` | 问答助手 | ✅ |
+| `pages/history/history` | 历史记录 | ✅ |
+| `pages/settings/settings` | 设置+推送 | ✅ |
 
-## 数据模型
+## 核心功能
 
-```javascript
-Pet = {
-  id: string,
-  openid: string,
-  name: string,
-  species: 'cat' | 'dog',
-  breed: string,
-  birthday: string,
-  avatar_url: string,
-  mbti_type: string,        // e.g. "INTJ", "ESFP"
-  mbti_traits: JSON,       // { label, interaction_tips }
-  created_at: timestamp
-}
+### 首页
+- [x] 猫咪今日运势卡片（心情/星级/关键词/幸运色/幸运数字/幸运物品）
+- [x] 运势刷新限制（每日3次）
+- [x] 运势分享卡片生成
+- [ ] ~~历史运势滑动~~（未来版本）
 
-DiaryEntry = {
-  id: string,
-  pet_id: string,
-  content: string,
-  ai_summary: string,
-  ai_milestone: string,
-  photos: [string],
-  created_at: timestamp
-}
+### 塔罗占卜
+- [x] 5个占卜主题（感情/事业/健康/财运/总运）
+- [x] 22张大阿卡纳牌组
+- [x] 三牌阵翻牌动画
+- [x] Mock AI解读（基于主题+牌阵+宠物）
+- [x] 每日3次占卜限制
+- [ ] ~~流式AI解读~~（接豆包LLM）
+- [ ] ~~追问功能~~（v1.1）
 
-TarotReading = {
-  id: string,
-  pet_id: string,
-  card_type: string,        // 12种塔罗牌类型
-  ai_interpretation: string,
-  card_image_url: string,   // 合成后的卡片图
-  created_at: timestamp
-}
-```
+### 猫咪日记
+- [x] 心情选择（6种Emoji）
+- [x] 文字描述
+- [x] 照片上传
+- [x] 日历视图
+- [ ] ~~AI周报/月报~~（未来版本）
 
-## 塔罗牌模板（12张预置）
+### 猫咪测试
+- [x] 5种测试（前世今生/缘分指数/隐藏性格/本周限定/节日特别）
+- [x] 答题流程
+- [x] AI报告生成
+- [x] 分享卡片
 
-- 猫咪版：好奇喵、慵懒喵、傲娇喵、粘人喵、狩猎喵、哲思喵
-- 狗狗版：忠诚汪、活泼汪、粘人汪、护家汪、憨厚汪、机警汪
+### 多猫管理
+- [x] 添加/编辑/删除猫咪（最多5只）
+- [x] 头像上传
+- [ ] ~~COS直传~~（未来版本）
 
-## DeepSeek Prompt 设计
+### 问答助手
+- [x] 气泡聊天UI
+- [x] 预设快捷问题
+- [ ] ~~AI对话~~（接豆包LLM）
 
-### MBTI 分析
-```
-你是一个宠物性格分析师。根据用户提供的宠物信息和问卷答案，
-为宠物生成一个MBTI类型（4个字母）和详细的性格描述。
-输出格式：JSON
-{
-  "type": "INTJ",
-  "label": "傲娇小公主",
-  "traits": ["独立", "高冷", "专注"],
-  "interaction_tips": ["给她更多独处空间", "用零食引导", "不要强迫拥抱"]
-}
-```
+### 推送
+- [x] 推送开关
+- [x] 推送时间选择（06:00-12:00）
+- [ ] ~~微信订阅消息~~（需要后端）
 
-### 日记摘要
-```
-你是一个宠物日记作家。根据用户的日记内容，生成：
-1. 一段50字的中文摘要
-2. 一个里程碑标签（如："第一次洗澡"、"学会了握手"）
-```
+## 技术栈
 
-### 塔罗解读
-```
-你是一个宠物塔罗占卜师。根据用户抽到的牌和宠物信息，
-用温暖有趣的语言解读牌义，并给出与宠物相关的建议。
-```
+- **前端**：微信原生 + glass-easel
+- **本地存储**：wx.setStorageSync
+- **AI**：豆包lite LLM（待接入）
+- **图片存储**：COS（待接入）
 
-## 实施步骤
+## 开发进度
 
-1. 创建后端项目结构（/server）
-2. 实现微信登录接口
-3. 实现宠物档案 CRUD
-4. 实现 MBTI 问卷和分析
-5. 实现日记 + AI摘要
-6. 实现塔罗牌（模板合成 + AI解读）
-7. 微信小程序端页面开发
-
-## 风险提示
-
-- 塔罗牌文字需内容安全过滤
-- DeepSeek API 调用需控制频率
-- 宠物照片存储需要 OSS 或本地存储方案
+| 日期 | 任务 | 状态 |
+|------|------|------|
+| 5/19-20 | 基础Mock完善（运势/塔罗/测试） | ✅ |
+| 5/21-22 | 接入真实AI（豆包LLM） | 待开发 |
+| 5/23-25 | 日记功能完善+历史记录 | 待开发 |
+| 5/26-28 | 推送功能+分享卡片优化 | 待开发 |
+| 5/29-30 | 联调+修缺 | 待开发 |
+| 5/31 | 提交审核 | 待开发 |

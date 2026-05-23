@@ -4,6 +4,18 @@
     <text class="page-title">设置</text>
   </view>
 
+  <!-- 宠物档案快捷入口 -->
+  <view class="profile-quick" bindtap="onPetProfileTap">
+    <view class="profile-avatar">
+      <text>🐱</text>
+    </view>
+    <view class="profile-info">
+      <text class="profile-name">{{petName || '添加宠物'}}</text>
+      <text class="profile-desc">点击管理宠物档案</text>
+    </view>
+    <text class="profile-arrow">›</text>
+  </view>
+
   <!-- 设置列表 -->
   <view class="section">
     <text class="section-title">推送设置</text>
@@ -38,6 +50,13 @@
 
   <view class="section">
     <text class="section-title">账号管理</text>
+    <view class="setting-item" bindtap="onPetProfileTap">
+      <view class="setting-info">
+        <text class="setting-label">宠物档案</text>
+        <text class="setting-desc">管理猫咪信息</text>
+      </view>
+      <text class="setting-arrow">›</text>
+    </view>
     <view class="setting-item" bindtap="onAccountTap">
       <view class="setting-info">
         <text class="setting-label">账号信息</text>

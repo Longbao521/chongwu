@@ -62,6 +62,17 @@ Page({
       return
     }
 
+    // 检查猫咪数量限制（最多5只）
+    const pets = storage.getPets()
+    if (!editing && pets.length >= 5) {
+      wx.showModal({
+        title: '已达上限',
+        content: '最多只能添加5只宠物哦～',
+        showCancel: false
+      })
+      return
+    }
+
     const petData = {
       name,
       species,

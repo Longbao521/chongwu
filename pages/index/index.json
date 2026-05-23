@@ -1,5 +1,6 @@
 {
   "usingComponents": {
-    "fortune-card": "/components/fortune-card/index"
+    "fortune-card": "/components/fortune-card/index",
+    "timeline": "/components/timeline/index"
   }
 }

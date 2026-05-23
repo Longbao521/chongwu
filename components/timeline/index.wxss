@@ -1,0 +1,176 @@
+.timeline-wrapper {
+  margin: 16rpx 32rpx;
+  padding: 20rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+}
+
+.timeline-inner {
+  margin-bottom: 16rpx;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.nav-arrow {
+  font-size: 44rpx;
+  color: #667eea;
+  padding: 8rpx 16rpx;
+}
+
+.current-month {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  min-width: 160rpx;
+  text-align: center;
+}
+
+.weekday-row {
+  display: flex;
+  margin-bottom: 8rpx;
+}
+
+.weekday {
+  flex: 1;
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.day-row {
+  display: flex;
+  margin-bottom: 4rpx;
+}
+
+.day-cell {
+  flex: 1;
+  height: 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.day-cell.today {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.day-cell.today .day-text {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.day-cell.has-event .day-text {
+  color: #333;
+  font-weight: 600;
+}
+
+.day-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.event-dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: #FF6B6B;
+  position: absolute;
+  bottom: 6rpx;
+}
+
+.day-cell {
+  position: relative;
+}
+
+/* 事件列表 */
+.events-section {
+  border-top: 1rpx solid #eee;
+  padding-top: 16rpx;
+}
+
+.events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.events-date {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.events-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  background: #f5f6fa;
+  border-radius: 12rpx;
+}
+
+.event-icon-wrap {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+}
+
+.event-icon {
+  font-size: 26rpx;
+}
+
+.event-content {
+  flex: 1;
+}
+
+.event-title {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2rpx;
+}
+
+.event-desc {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+}
+
+.event-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.empty-events {
+  text-align: center;
+  padding: 24rpx 0;
+  color: #999;
+  font-size: 24rpx;
+}

@@ -310,6 +310,61 @@ const TEST_QUESTIONS = {
         ]
       }
     ]
+  },
+  holiday: {
+    name: '节日特别测试',
+    questions: [
+      {
+        id: 1,
+        question: '春节来了，猫咪的新年愿望是？',
+        options: [
+          { text: '天天有鱼吃', score: 1 },
+          { text: '放鞭炮吓唬主人', score: 2 },
+          { text: '和主人一起看春晚', score: 3 },
+          { text: '收到很多很多红包', score: 4 }
+        ]
+      },
+      {
+        id: 2,
+        question: '如果猫咪要办派对，它会邀请谁？',
+        options: [
+          { text: '只有主人就好了', score: 1 },
+          { text: '隔壁的小花猫', score: 2 },
+          { text: '所有好朋喵', score: 3 },
+          { text: '只邀请小鱼干', score: 4 }
+        ]
+      },
+      {
+        id: 3,
+        question: '猫咪觉得节日最重要的是？',
+        options: [
+          { text: '有好多好吃的', score: 1 },
+          { text: '能和主人一直在一起', score: 2 },
+          { text: '有新玩具收', score: 3 },
+          { text: '可以肆无忌惮地撒娇', score: 4 }
+        ]
+      },
+      {
+        id: 4,
+        question: '节日里猫咪最想对主人说什么？',
+        options: [
+          { text: '谢谢主人一直照顾我', score: 4 },
+          { text: '新年快乐！喵喵喵！', score: 3 },
+          { text: '能不能多陪我玩一会', score: 2 },
+          { text: '我想吃罐头！', score: 1 }
+        ]
+      },
+      {
+        id: 5,
+        question: '用一个词形容猫咪的节日心情？',
+        options: [
+          { text: '幸福爆棚', score: 4 },
+          { text: '兴奋不已', score: 3 },
+          { text: '慵懒享受', score: 2 },
+          { text: '有点蒙圈', score: 1 }
+        ]
+      }
+    ]
   }
 }
 
