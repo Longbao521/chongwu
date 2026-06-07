@@ -1,5 +1,5 @@
 .fortune-card {
-  background: linear-gradient(145deg, #1A1A2E 0%, #2D1B4E 50%, #1A1A2E 100%);
+  background: linear-gradient(145deg, #2b2925 0%, #3f3528 50%, #2b2925 100%);
   border-radius: 32rpx;
   padding: 48rpx 36rpx;
   margin: 32rpx;
@@ -68,7 +68,7 @@
 .mood-text {
   font-size: 32rpx;
   font-weight: 600;
-  background: linear-gradient(135deg, #FFD93D 0%, #FF9500 50%, #FFD93D 100%);
+  background: linear-gradient(135deg, #f4dcaf 0%, #b1842f 50%, #f4dcaf 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -203,4 +203,47 @@
   opacity: 0.7;
   position: relative;
   z-index: 1;
+}
+
+/* Warm paper theme overrides */
+.fortune-card {
+  background: rgba(255, 254, 250, 0.94);
+  color: #2b2925;
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.fortune-card::before {
+  background: none;
+}
+
+.fortune-card::after {
+  border-color: rgba(77, 69, 57, 0.08);
+}
+
+.mood-text {
+  background: none;
+  -webkit-text-fill-color: #2b2925;
+  color: #2b2925;
+  animation: none;
+}
+
+.star-label,
+.lucky-label,
+.empty {
+  color: #8f8a82;
+  opacity: 1;
+}
+
+.lucky-section,
+.keyword-tag,
+.btn-refresh,
+.btn-share {
+  background: #f6ead4;
+  border-color: rgba(77, 69, 57, 0.08);
+  color: #2f2a22;
+}
+
+.star.active {
+  color: #b1842f;
 }

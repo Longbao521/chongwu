@@ -38,7 +38,7 @@
 }
 
 .mood-item.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   transform: scale(1.1);
 }
 
@@ -88,7 +88,7 @@
 }
 
 .tag.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   color: #fff;
 }
 
@@ -167,7 +167,7 @@
 .milestone-tag {
   display: inline-block;
   padding: 8rpx 20rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   color: #fff;
   border-radius: 20rpx;
   font-size: 24rpx;
@@ -178,7 +178,7 @@
   width: 100%;
   height: 96rpx;
   line-height: 96rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   color: #fff;
   border-radius: 48rpx;
   font-size: 34rpx;
@@ -188,4 +188,48 @@
 
 .submit-btn::after {
   border: none;
+}
+
+/* Warm paper theme overrides */
+.add-container {
+  background: #fbfaf5;
+  color: #2b2925;
+}
+
+.section,
+.ai-summary-box {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.section-title,
+.diary-textarea,
+.ai-summary-text {
+  color: #2b2925;
+}
+
+.mood-item,
+.tag,
+.diary-textarea,
+.add-photo-btn {
+  background: #f4efe4;
+}
+
+.mood-item.active,
+.tag.active,
+.milestone-tag,
+.submit-btn {
+  background: #f4dcaf;
+  color: #2f2a22;
+}
+
+.char-count,
+.tag,
+.add-photo-btn {
+  color: #8f8a82;
+}
+
+.ai-summary-title {
+  color: #b1842f;
 }

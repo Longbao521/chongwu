@@ -12,6 +12,13 @@ Page({
 
   onTestTap(e) {
     const type = e.currentTarget.dataset.type
+    if (type === 'pet-mbti') {
+      wx.navigateTo({
+        url: '/pages/pet-mbti/pet-mbti'
+      })
+      return
+    }
+
     const test = this.data.testTypes[type]
     if (test) {
       wx.navigateTo({

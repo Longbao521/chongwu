@@ -6,7 +6,8 @@ const THEME_NAMES = {
   'career': '事业运势',
   'health': '健康运势',
   'fortune': '财运',
-  'overall': '今日总运'
+  'overall': '今日总运',
+  'pet': '宠物塔罗'
 }
 
 Page({

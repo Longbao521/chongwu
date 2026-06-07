@@ -39,7 +39,7 @@ page {
 }
 
 .tab-item.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
 }
 
 .tab-icon {
@@ -166,4 +166,53 @@ page {
   font-size: 28rpx;
   color: #999;
   line-height: 1.6;
+}
+
+/* Warm paper theme overrides */
+page {
+  background: #fbfaf5;
+}
+
+.history-page {
+  color: #2b2925;
+}
+
+.page-title,
+.record-theme,
+.record-title {
+  color: #2b2925;
+  letter-spacing: 0;
+}
+
+.tab-bar,
+.record-card {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.tab-item.active {
+  background: #f4dcaf;
+}
+
+.tab-item.active .tab-text {
+  color: #2f2a22;
+  font-weight: 700;
+}
+
+.tab-text,
+.record-preview,
+.ai-text,
+.record-date,
+.empty-text {
+  color: #8f8a82;
+}
+
+.record-icon-wrap,
+.ai-summary {
+  background: #f6ead4;
+}
+
+.ai-label {
+  color: #b1842f;
 }

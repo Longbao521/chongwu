@@ -1,7 +1,7 @@
 /* do.wxss */
 page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  background: #fbfaf5;
 }
 
 .test-do-page {
@@ -96,7 +96,7 @@ page {
   width: 44rpx;
   height: 44rpx;
   background: #fff;
-  color: #667eea;
+  color: #b1842f;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -112,7 +112,7 @@ page {
 
 .btn-next {
   background: #fff;
-  color: #667eea;
+  color: #b1842f;
   border-radius: 50rpx;
   padding: 28rpx 0;
   text-align: center;
@@ -123,4 +123,54 @@ page {
 .btn-next.disabled {
   background: rgba(255, 255, 255, 0.3);
   color: rgba(255, 255, 255, 0.5);
+}
+
+/* Warm paper theme overrides */
+page {
+  background: #fbfaf5;
+}
+
+.question-section,
+.option-item {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.question-number,
+.option-text {
+  color: #8f8a82;
+}
+
+.question-text {
+  color: #2b2925;
+}
+
+.progress-bar {
+  background: #ece5d8;
+}
+
+.progress-inner,
+.option-item.selected,
+.btn-next {
+  background: #f4dcaf;
+}
+
+.option-item.selected {
+  border-color: #d7b776;
+}
+
+.option-letter,
+.option-check {
+  background: #2b2925;
+  color: #fffefa;
+}
+
+.btn-next {
+  color: #2f2a22;
+}
+
+.btn-next.disabled {
+  background: #f0ede6;
+  color: #aaa59d;
 }

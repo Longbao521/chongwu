@@ -2,6 +2,18 @@
 /* ==================== CSS变量 ==================== */
 page {
   min-height: 100vh;
+  --paper: #fbfaf5;
+  --paper-deep: #f3f0e8;
+  --surface: #fffefa;
+  --ink: #2b2925;
+  --muted: #8f8a82;
+  --faint: #aaa59d;
+  --gold: #f4dcaf;
+  --gold-deep: #c9a45f;
+  --line-soft: rgba(77, 69, 57, 0.1);
+  --shadow-soft: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+  --shadow-float: 0 24rpx 58rpx rgba(54, 46, 31, 0.11);
+
   --space-xs: 8rpx;
   --space-sm: 16rpx;
   --space-md: 24rpx;
@@ -13,15 +25,16 @@ page {
   --radius-md: 24rpx;
   --radius-lg: 32rpx;
 
-  --shadow-card: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
-  --shadow-elevated: 0 12rpx 40rpx rgba(102, 126, 234, 0.15);
+  --shadow-card: var(--shadow-soft);
+  --shadow-elevated: var(--shadow-float);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 0.3s;
   --duration-normal: 0.5s;
   --duration-slow: 0.6s;
 
-  background: linear-gradient(180deg, #F5F6FA 0%, #EEF0F8 50%, #F5F6FA 100%);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .container {
@@ -37,8 +50,8 @@ page {
 /* ==================== 通用样式 ==================== */
 /* 通用卡片样式 */
 .card {
-  background: #ffffff;
-  border-radius: var(--radius-md);
+  background: var(--surface);
+  border-radius: 32rpx;
   box-shadow: var(--shadow-card);
 }
 
@@ -46,19 +59,42 @@ page {
 .section-title {
   font-size: 32rpx;
   font-weight: 600;
-  color: #333333;
+  color: var(--ink);
   display: block;
   margin-bottom: 16rpx;
 }
 
 /* 文字色系 */
-.text-primary { color: #333333; }
-.text-secondary { color: #666666; }
-.text-muted { color: #999999; }
+.text-primary { color: var(--ink); }
+.text-secondary { color: var(--muted); }
+.text-muted { color: var(--faint); }
 
 /* 收支柱样式 */
-.income { color: #FF6B6B; }
-.expense { color: #4ECDC4; }
+.income { color: #b76a4d; }
+.expense { color: #7f8a7b; }
+
+.soft-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.soft-circle-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: rgba(255, 254, 250, 0.92);
+  box-shadow: 0 14rpx 34rpx rgba(58, 50, 36, 0.09);
+}
+
+.soft-pill-btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 999rpx;
+  background: #f4dcaf;
+  color: #2f2a22;
+  box-shadow: inset 0 0 0 1rpx rgba(95, 82, 57, 0.08);
+}
 
 /* ==================== 全局动画关键帧 ==================== */
 @keyframes slideUp {
@@ -125,4 +161,3 @@ page {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
-

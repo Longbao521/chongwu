@@ -48,7 +48,7 @@
 .add-btn {
   width: 72rpx;
   height: 72rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -153,7 +153,7 @@
 }
 
 .action-edit {
-  color: #667eea;
+  color: #b1842f;
 }
 
 .action-delete {
@@ -190,7 +190,7 @@
   display: inline-block;
   margin-top: 16rpx;
   padding: 8rpx 20rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   color: #fff;
   border-radius: 20rpx;
   font-size: 24rpx;
@@ -216,7 +216,7 @@
 }
 
 .empty-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   color: #fff;
   border: none;
   border-radius: 40rpx;
@@ -226,4 +226,59 @@
 
 .empty-btn::after {
   border: none;
+}
+
+/* Warm paper theme overrides */
+.diary-container {
+  background: #fbfaf5;
+  color: #2b2925;
+}
+
+.header-title,
+.current-month,
+.diary-content {
+  color: #2b2925;
+  letter-spacing: 0;
+}
+
+.view-toggle,
+.calendar-view,
+.diary-item {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.toggle-btn {
+  color: #8f8a82;
+}
+
+.toggle-btn.active {
+  background: #f4dcaf;
+  color: #2f2a22;
+  box-shadow: none;
+}
+
+.add-btn,
+.milestone-tag,
+.empty-btn {
+  background: #f4dcaf;
+  color: #2f2a22;
+  box-shadow: 0 14rpx 34rpx rgba(133, 107, 57, 0.12);
+}
+
+.diary-date,
+.summary-text,
+.empty-text,
+.calendar-weekdays text {
+  color: #8f8a82;
+}
+
+.action-edit,
+.summary-label {
+  color: #b1842f;
+}
+
+.diary-summary {
+  background: #f6ead4;
 }

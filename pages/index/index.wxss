@@ -24,7 +24,7 @@ page {
   left: 40rpx;
   width: 120rpx;
   height: 6rpx;
-  background: linear-gradient(90deg, #FFD93D 0%, #FF9500 100%);
+  background: linear-gradient(90deg, #f4dcaf 0%, #b1842f 100%);
   border-radius: 3rpx;
   animation: expandWidth 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
   width: 0;
@@ -34,7 +34,7 @@ page {
 .welcome-greeting {
   font-size: 64rpx;
   font-weight: 700;
-  color: #1A1A2E;
+  color: #2b2925;
   letter-spacing: -1.5rpx;
   display: block;
   margin-bottom: 8rpx;
@@ -55,7 +55,7 @@ page {
 
 .welcome-subtitle {
   font-size: 28rpx;
-  color: #667eea;
+  color: #b1842f;
   font-weight: 500;
   opacity: 0;
   animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
@@ -82,7 +82,7 @@ page {
 .section-title {
   font-size: 36rpx;
   font-weight: 700;
-  color: #1A1A2E;
+  color: #2b2925;
   display: block;
   margin-bottom: 8rpx;
   letter-spacing: -0.5rpx;
@@ -143,7 +143,7 @@ page {
   width: 88rpx;
   height: 88rpx;
   border-radius: 24rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,7 +158,7 @@ page {
 .card-title {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1A1A2E;
+  color: #2b2925;
   display: block;
   margin-bottom: 4rpx;
   letter-spacing: -0.3rpx;
@@ -191,10 +191,10 @@ page {
   opacity: 0.15;
 }
 
-.tarot-deco { background: linear-gradient(135deg, transparent 30%, #667eea 100%); }
-.diary-deco { background: linear-gradient(135deg, transparent 30%, #764ba2 100%); }
-.test-deco { background: linear-gradient(135deg, transparent 30%, #667eea 100%); }
-.settings-deco { background: linear-gradient(135deg, transparent 30%, #764ba2 100%); }
+.tarot-deco { background: linear-gradient(135deg, transparent 30%, #b1842f 100%); }
+.diary-deco { background: linear-gradient(135deg, transparent 30%, #d7b776 100%); }
+.test-deco { background: linear-gradient(135deg, transparent 30%, #b1842f 100%); }
+.settings-deco { background: linear-gradient(135deg, transparent 30%, #d7b776 100%); }
 
 /* ==================== 运势卡片容器 ==================== */
 .fortune-card-wrapper {
@@ -237,7 +237,7 @@ page {
   bottom: 200rpx;
   width: 112rpx;
   height: 112rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -254,7 +254,7 @@ page {
   position: absolute;
   inset: -4rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   opacity: 0;
   z-index: -1;
   animation: pulse 2s ease-out infinite;
@@ -281,4 +281,67 @@ page {
 
 .timeline-test {
   display: none;
+}
+
+/* Warm paper theme overrides */
+page {
+  background: #fbfaf5;
+}
+
+.welcome-section {
+  padding-top: 58rpx;
+}
+
+.welcome-section::after {
+  background: #d7b776;
+}
+
+.welcome-greeting,
+.section-title,
+.card-title {
+  color: #2b2925;
+  letter-spacing: 0;
+}
+
+.welcome-subtitle,
+.welcome-date,
+.section-subtitle,
+.card-desc,
+.tip-text,
+.cat-switcher-tip {
+  color: #8f8a82;
+}
+
+.feature-card,
+.timeline-wrapper {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  border-radius: 28rpx;
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.feature-card::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), transparent 100%);
+}
+
+.card-icon-wrap,
+.floating-chat,
+.floating-chat::before {
+  background: #f4dcaf;
+  box-shadow: 0 16rpx 34rpx rgba(133, 107, 57, 0.14);
+}
+
+.tarot-deco,
+.diary-deco,
+.test-deco,
+.settings-deco {
+  background: linear-gradient(135deg, transparent 34%, #d8bb82 100%);
+}
+
+.card-arrow {
+  color: #b7b1a8;
+}
+
+.fortune-card-wrapper {
+  box-shadow: 0 18rpx 44rpx rgba(54, 46, 31, 0.08);
 }

@@ -20,7 +20,7 @@
 
 .nav-arrow {
   font-size: 44rpx;
-  color: #667eea;
+  color: #b1842f;
   padding: 8rpx 16rpx;
 }
 
@@ -65,7 +65,7 @@
 }
 
 .day-cell.today .day-text {
-  color: #667eea;
+  color: #b1842f;
   font-weight: 600;
 }
 
@@ -134,7 +134,7 @@
   width: 56rpx;
   height: 56rpx;
   border-radius: 14rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f4dcaf;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,4 +173,41 @@
   padding: 24rpx 0;
   color: #999;
   font-size: 24rpx;
+}
+
+/* Warm paper theme overrides */
+.timeline-wrapper {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.nav-arrow,
+.day-cell.today .day-text {
+  color: #b1842f;
+}
+
+.current-month,
+.day-cell.has-event .day-text,
+.events-date,
+.event-title {
+  color: #2b2925;
+}
+
+.weekday,
+.day-text,
+.events-count,
+.event-desc,
+.event-time,
+.empty-events {
+  color: #8f8a82;
+}
+
+.day-cell.today,
+.event-item {
+  background: #f6ead4;
+}
+
+.event-icon-wrap {
+  background: #f4dcaf;
 }

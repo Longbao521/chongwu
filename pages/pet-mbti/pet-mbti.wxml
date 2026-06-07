@@ -1,55 +1,137 @@
-<!-- pet-mbti.wxml -->
-<view class="mbti-container">
-  <!-- 开始页面 -->
-  <view wx:if="{{step === 'start'}}">
-    <view class="header">
-      <text class="header-title">🐾 宠物MBTI</text>
-      <text class="header-desc">探索你家毛孩子的性格密码</text>
+<view class="mbti-page">
+  <view class="hero">
+    <view class="brand-row">
+      <text class="brand-mark">MBTI</text>
+      <text class="brand-kicker">卜可思议 · 宠物人格</text>
     </view>
-    <button class="start-btn" bindtap="onStartTest">开始测试</button>
+    <text class="title">测出毛孩子的性格密码</text>
+    <text class="subtitle">从社交、探索、决策、节奏四个维度生成猫猫/狗狗画像</text>
+
+    <view class="pet-card">
+      <view class="pet-avatar">
+        <image wx:if="{{petInfo && petInfo.avatar}}" src="{{petInfo.avatar}}" mode="aspectFill"></image>
+        <text wx:else>{{petTypes[petTypeIndex].value === 'dog' ? '🐶' : '🐱'}}</text>
+      </view>
+      <view class="pet-copy">
+        <text class="pet-name">{{petInfo ? petInfo.name : '临时测试'}}</text>
+        <text class="pet-meta">{{petInfo ? (petInfo.breed || petInfo.speciesText) : '未建立宠物档案也可以先测'}}</text>
+      </view>
+      <text wx:if="{{petInfo && petInfo.mbtiType}}" class="saved-type">{{petInfo.mbtiType}}</text>
+    </view>
   </view>
 
-  <!-- 测试题目 -->
-  <view wx:elif="{{step === 'testing'}}">
-    <view class="question-section">
-      <text class="question-title">{{currentQuestionIndex + 1}}. {{questions[currentQuestionIndex].title}}</text>
-      <view class="question-options">
-        <view
-          wx:for="{{questions[currentQuestionIndex].options}}"
-          wx:key="value"
-          class="option-item {{answers[currentQuestionIndex] === item.value ? 'selected' : ''}}"
-          bindtap="onSelectOption"
-          data-value="{{item.value}}"
-        >
-          {{item.label}}
+  <view wx:if="{{step === 'start'}}" class="start-panel panel">
+    <view class="field">
+      <text class="field-label">测试对象</text>
+      <picker mode="selector" range="{{petTypes}}" range-key="label" value="{{petTypeIndex}}" bindchange="onPetTypeChange">
+        <view class="picker-value">
+          <text>{{petTypes[petTypeIndex].label}}</text>
+          <text class="picker-arrow">›</text>
         </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">题量</text>
+      <picker mode="selector" range="{{quizLevels}}" range-key="label" value="{{quizLevelIndex}}" bindchange="onQuizLevelChange">
+        <view class="picker-value">
+          <text>{{quizLevels[quizLevelIndex].label}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="intro-card">
+      <text class="intro-title">结果会包含</text>
+      <text class="intro-text">四维票数、16 型人格别名、宠物画像和互动建议。完整 20 题更稳定，快速 8 题适合先体验。</text>
+    </view>
+
+    <button class="btn-primary" bindtap="onStartTest">开始测试</button>
+  </view>
+
+  <view wx:elif="{{step === 'testing'}}" class="quiz-panel panel">
+    <view class="progress-head">
+      <text>{{currentQuestionIndex + 1}} / {{questions.length}}</text>
+      <text>{{currentQuestion.dimension}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-bar" style="width: {{progress}}%;"></view>
+    </view>
+
+    <text class="question-title">{{currentQuestion.question}}</text>
+
+    <view class="answer-list">
+      <view
+        class="answer-card {{currentAnswer === 'A' ? 'selected' : ''}}"
+        bindtap="onSelectOption"
+        data-choice="A"
+      >
+        <text class="answer-mark">A</text>
+        <text class="answer-text">{{currentQuestion.a}}</text>
+      </view>
+      <view
+        class="answer-card {{currentAnswer === 'B' ? 'selected' : ''}}"
+        bindtap="onSelectOption"
+        data-choice="B"
+      >
+        <text class="answer-mark">B</text>
+        <text class="answer-text">{{currentQuestion.b}}</text>
       </view>
     </view>
 
-    <view style="display: flex; justify-content: space-between; padding: 0 20rpx;">
-      <button wx:if="{{currentQuestionIndex > 0}}" size="mini" bindtap="onPrevQuestion">上一题</button>
-      <button wx:if="{{currentQuestionIndex < questions.length - 1}}" type="primary" size="mini" bindtap="onNextQuestion">下一题</button>
-      <button wx:if="{{currentQuestionIndex === questions.length - 1}}" type="warn" size="mini" bindtap="onSubmit">提交测试</button>
+    <view class="quiz-actions">
+      <button class="btn-ghost" disabled="{{currentQuestionIndex === 0}}" bindtap="onPrevQuestion">上一题</button>
+      <button class="btn-primary small" bindtap="onNextQuestion">
+        {{currentQuestionIndex === questions.length - 1 ? '查看结果' : '下一题'}}
+      </button>
     </view>
   </view>
 
-  <!-- 结果页面 -->
-  <view wx:elif="{{step === 'result'}}">
-    <view class="result-card">
-      <text class="result-type">{{mbtiResult.type}}</text>
-      <text class="result-label">{{mbtiResult.label}}</text>
-      <view class="result-traits">
-        <text wx:for="{{mbtiResult.traits}}" wx:key="index" class="trait-tag">{{item}}</text>
+  <view wx:elif="{{step === 'result'}}" class="result-section">
+    <view class="result-card panel">
+      <text class="result-label">测试结果</text>
+      <text class="result-type">{{mbtiResult.title}}</text>
+      <view class="result-image-card">
+        <image wx:if="{{mbtiResult.image}}" class="result-image" src="{{mbtiResult.image}}" mode="aspectFit"></image>
+        <text wx:else class="result-image-fallback">结果待定</text>
+      </view>
+      <text class="result-core">{{mbtiResult.core}}</text>
+      <view class="trait-row">
+        <text wx:for="{{mbtiResult.traits}}" wx:key="*this" class="trait-tag">{{item}}</text>
       </view>
     </view>
 
-    <view class="result-tips">
-      <text class="tips-title">💡 互动建议</text>
-      <text class="tips-list">
-        <text wx:for="{{mbtiResult.interaction_tips}}" wx:key="index">{{index + 1}}. {{item}}\n</text>
-      </text>
+    <view class="portrait-card panel">
+      <text class="block-title">宠物画像</text>
+      <text class="portrait-text">{{mbtiResult.portrait}}</text>
     </view>
 
-    <button class="start-btn" bindtap="onReTest">重新测试</button>
+    <view class="dimension-list">
+      <block wx:for="{{mbtiResult.dimensions}}" wx:key="key">
+        <view class="dimension-card">
+          <view class="dimension-top">
+            <text>{{item.key}}</text>
+            <text>{{item.leftCount}} : {{item.rightCount}} {{item.winnerText}}</text>
+          </view>
+          <view class="dimension-names">
+            <text>{{item.leftName}}</text>
+            <text>{{item.rightName}}</text>
+          </view>
+          <view class="dimension-bar">
+            <view class="dimension-fill" style="width: {{item.leftPercent}}%;"></view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="tips-panel panel">
+      <text class="block-title">互动建议</text>
+      <view class="tip-item" wx:for="{{mbtiResult.tips}}" wx:key="*this">
+        <text class="tip-dot"></text>
+        <text class="tip-text">{{item}}</text>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="onReTest">重新测试</button>
   </view>
 </view>

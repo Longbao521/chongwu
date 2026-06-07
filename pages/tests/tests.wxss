@@ -119,10 +119,52 @@ page {
 
 .history-text {
   font-size: 28rpx;
-  color: #667eea;
+  color: #b1842f;
 }
 
 .history-arrow {
   font-size: 36rpx;
-  color: #667eea;
+  color: #b1842f;
+}
+
+/* Warm paper theme overrides */
+page {
+  background: #fbfaf5;
+}
+
+.title,
+.section-title,
+.test-name {
+  color: #2b2925;
+  letter-spacing: 0;
+}
+
+.subtitle,
+.test-desc {
+  color: #8f8a82;
+}
+
+.weekly-badge {
+  background: #f4dcaf;
+  color: #2f2a22;
+}
+
+.test-card,
+.history-entry {
+  background: rgba(255, 254, 250, 0.94);
+  border: 1rpx solid rgba(77, 69, 57, 0.08);
+  box-shadow: 0 18rpx 42rpx rgba(54, 46, 31, 0.08);
+}
+
+.test-icon {
+  background: #f6ead4;
+}
+
+.history-text,
+.history-arrow {
+  color: #b1842f;
+}
+
+.test-arrow {
+  color: #b7b1a8;
 }

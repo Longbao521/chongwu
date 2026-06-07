@@ -85,3 +85,39 @@
   font-weight: 600;
   margin-top: 60rpx;
 }
+
+/* Warm paper theme overrides */
+page {
+  min-height: 100vh;
+  background: #fbfaf5;
+}
+
+.profile-container {
+  color: #2b2925;
+}
+
+.avatar-wrapper,
+.form-input,
+.species-option {
+  background: rgba(255, 254, 250, 0.94);
+  border-color: rgba(77, 69, 57, 0.1);
+  box-shadow: 0 14rpx 34rpx rgba(54, 46, 31, 0.06);
+}
+
+.avatar-upload-btn,
+.form-label {
+  color: #8f8a82;
+}
+
+.form-input,
+.species-option {
+  color: #2b2925;
+}
+
+.species-option.active,
+.save-btn {
+  background: #f4dcaf;
+  color: #2f2a22;
+  border-color: #f4dcaf;
+  box-shadow: 0 18rpx 42rpx rgba(133, 107, 57, 0.12);
+}

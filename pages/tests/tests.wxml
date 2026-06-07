@@ -9,6 +9,14 @@
   <view class="section">
     <text class="section-title">常驻测试</text>
     <view class="test-list">
+      <view class="test-card" bindtap="onTestTap" data-type="pet-mbti">
+        <view class="test-icon">🐾</view>
+        <view class="test-info">
+          <text class="test-name">宠物 MBTI</text>
+          <text class="test-desc">8/12/20题 · 猫狗人格解析</text>
+        </view>
+        <text class="test-arrow">›</text>
+      </view>
       <view class="test-card" bindtap="onTestTap" data-type="pastlife">
         <view class="test-icon">🔮</view>
         <view class="test-info">

@@ -31,7 +31,7 @@
       <view class="card-icon-wrap">
         <text class="card-icon">🔮</text>
       </view>
-      <text class="card-title">猫咪塔罗</text>
+      <text class="card-title">宠物塔罗</text>
       <text class="card-desc">三牌阵占卜</text>
       <view class="card-decoration tarot-deco"></view>
     </view>
@@ -49,8 +49,8 @@
       <view class="card-icon-wrap">
         <text class="card-icon">🧪</text>
       </view>
-      <text class="card-title">趣味测试</text>
-      <text class="card-desc">了解你和猫咪</text>
+      <text class="card-title">宠物 MBTI</text>
+      <text class="card-desc">人格解析</text>
       <view class="card-decoration test-deco"></view>
     </view>
 

@@ -186,7 +186,7 @@ Page({
 
   onTestTap() {
     wx.navigateTo({
-      url: '/pages/tests/tests'
+      url: '/pages/pet-mbti/pet-mbti'
     })
   },
 
